@@ -1,4 +1,5 @@
 // All text on the site lives here.
+// photo is your picture on the opening scene: a cut-out with a transparent background. Remove the line to hide it. turn makes it swing to the left on scroll; set it to false for a still picture.
 // screens are the app screens on the 3D phones that break out of the ice (560 x 1212). frame is "light" or "dark".
 // clips are optional short muted videos that play on the 3D phones (480 x 1040), in the same order as screens: center, left, right.
 // mediaNote is an optional line under the gallery.
@@ -10,6 +11,7 @@
 // object is the 3D model inside the ice when a project has no screens: parcel, envelope, camera, gift, bag, gem, coin, sofa or phone.
 const CONTENT = {
   intro: "Senior iOS engineer with 7+ years of experience, crafting enterprise-grade mobile experiences with Swift, SwiftUI, computer vision, ARKit and OCR systems",
+  photo: { src: "media/me/ameer.webp?v=690050c6", size: [878, 1400], alt: "Ameer Hamza", turn: false },
   status: "Available for opportunities",
   work: [
     {
