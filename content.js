@@ -23,13 +23,13 @@ const CONTENT = {
       ],
       object: "parcel",
       frame: "light",
-      screens: ["media/receive/screen-3.webp", "media/receive/screen-5.webp", "media/receive/screen-4.webp", "media/receive/screen-6.webp"],
+      screens: ["media/receive/screen-3.webp?v=43e6c1b3", "media/receive/screen-5.webp?v=d464a881", "media/receive/screen-4.webp?v=7a03ba0a", "media/receive/screen-6.webp?v=455500f9"],
       media: [
-        {"type": "image", "src": "media/receive/poster-1-2.webp", "size": [1294, 1400], "alt": "PackageX Receive: bring package room operations forward. The items list on a phone, with label scanning, custom workflows, visual notifications, self-service pickup, internal label printing and multi-hop tracking"},
-        {"type": "image", "src": "media/receive/poster-3.webp", "size": [647, 1400], "alt": "AI-powered OCR scans a shipping label and extracts its data, even handwritten ones"},
-        {"type": "image", "src": "media/receive/poster-4.webp", "size": [647, 1400], "alt": "Item details to review, edit or add custom information"},
-        {"type": "image", "src": "media/receive/poster-5.webp", "size": [647, 1400], "alt": "Inbound items list where recipients scan, hold, forward or destroy items"},
-        {"type": "image", "src": "media/receive/poster-6.webp", "size": [647, 1400], "alt": "Signature collected at check out as proof of pickup"}
+        {"type": "image", "src": "media/receive/poster-1-2.webp?v=7ad9fd76", "size": [1294, 1400], "alt": "PackageX Receive: bring package room operations forward. The items list on a phone, with label scanning, custom workflows, visual notifications, self-service pickup, internal label printing and multi-hop tracking"},
+        {"type": "image", "src": "media/receive/poster-3.webp?v=1264e665", "size": [647, 1400], "alt": "AI-powered OCR scans a shipping label and extracts its data, even handwritten ones"},
+        {"type": "image", "src": "media/receive/poster-4.webp?v=57feace9", "size": [647, 1400], "alt": "Item details to review, edit or add custom information"},
+        {"type": "image", "src": "media/receive/poster-5.webp?v=634e948f", "size": [647, 1400], "alt": "Inbound items list where recipients scan, hold, forward or destroy items"},
+        {"type": "image", "src": "media/receive/poster-6.webp?v=ade3e2db", "size": [647, 1400], "alt": "Signature collected at check out as proof of pickup"}
       ]
     },
     {
@@ -44,12 +44,12 @@ const CONTENT = {
       ],
       object: "envelope",
       frame: "dark",
-      screens: ["media/mailroom/screen-4.webp", "media/mailroom/screen-3.webp", "media/mailroom/screen-5.webp"],
+      screens: ["media/mailroom/screen-4.webp?v=1405384c", "media/mailroom/screen-3.webp?v=917063e0", "media/mailroom/screen-5.webp?v=c80abbd9"],
       media: [
-        {"type": "image", "src": "media/mailroom/poster-1-2.webp", "size": [1294, 1400], "alt": "Mailroom: your digital mailroom solution, managed without any data entry. The pickup list on a phone"},
-        {"type": "image", "src": "media/mailroom/poster-3.webp", "size": [647, 1400], "alt": "Packages list where recipients remotely scan, forward or destroy mail"},
-        {"type": "image", "src": "media/mailroom/poster-4.webp", "size": [647, 1400], "alt": "Camera reading a package label automatically, even handwritten ones"},
-        {"type": "image", "src": "media/mailroom/poster-5.webp", "size": [647, 1400], "alt": "Package details with custom information, pickup and notify buttons"}
+        {"type": "image", "src": "media/mailroom/poster-1-2.webp?v=977921b5", "size": [1294, 1400], "alt": "Mailroom: your digital mailroom solution, managed without any data entry. The pickup list on a phone"},
+        {"type": "image", "src": "media/mailroom/poster-3.webp?v=66c70075", "size": [647, 1400], "alt": "Packages list where recipients remotely scan, forward or destroy mail"},
+        {"type": "image", "src": "media/mailroom/poster-4.webp?v=ca1076cd", "size": [647, 1400], "alt": "Camera reading a package label automatically, even handwritten ones"},
+        {"type": "image", "src": "media/mailroom/poster-5.webp?v=bd8a252a", "size": [647, 1400], "alt": "Package details with custom information, pickup and notify buttons"}
       ]
     },
     {
@@ -67,15 +67,15 @@ const CONTENT = {
       ],
       object: "phone",
       frame: "light",
-      screens: ["media/shipd/screen-2.webp", "media/shipd/screen-4.webp", "media/shipd/screen-5.webp", "media/shipd/screen-6.webp", "media/shipd/screen-7.webp", "media/shipd/screen-3.webp", "media/shipd/screen-1.webp"],
+      screens: ["media/shipd/screen-2.webp?v=46d3cc7b", "media/shipd/screen-4.webp?v=7f283cdd", "media/shipd/screen-5.webp?v=a8bd7ff2", "media/shipd/screen-6.webp?v=b47b3e75", "media/shipd/screen-7.webp?v=f5bae715", "media/shipd/screen-3.webp?v=5bbff114", "media/shipd/screen-1.webp?v=7102a5f8"],
       media: [
-        {"type": "image", "src": "media/shipd/poster-1.webp", "size": [647, 1400], "alt": "Shipd welcome screen: your one app for all packages, inbound and outbound"},
-        {"type": "image", "src": "media/shipd/poster-2.webp", "size": [647, 1400], "alt": "Track all your incoming shipments at a glance"},
-        {"type": "image", "src": "media/shipd/poster-3.webp", "size": [647, 1400], "alt": "View sent packages in one place"},
-        {"type": "image", "src": "media/shipd/poster-4.webp", "size": [647, 1400], "alt": "Visually track each shipment on a map"},
-        {"type": "image", "src": "media/shipd/poster-5.webp", "size": [647, 1400], "alt": "Measure package dimensions from your phone with the camera"},
-        {"type": "image", "src": "media/shipd/poster-6.webp", "size": [647, 1400], "alt": "Remotely manage your mail at PackageX Mailroom"},
-        {"type": "image", "src": "media/shipd/poster-7.webp", "size": [647, 1400], "alt": "Get package notifications before they even ship"}
+        {"type": "image", "src": "media/shipd/poster-1.webp?v=48ecc9d4", "size": [647, 1400], "alt": "Shipd welcome screen: your one app for all packages, inbound and outbound"},
+        {"type": "image", "src": "media/shipd/poster-2.webp?v=cbc36341", "size": [647, 1400], "alt": "Track all your incoming shipments at a glance"},
+        {"type": "image", "src": "media/shipd/poster-3.webp?v=3396edef", "size": [647, 1400], "alt": "View sent packages in one place"},
+        {"type": "image", "src": "media/shipd/poster-4.webp?v=b93c22a3", "size": [647, 1400], "alt": "Visually track each shipment on a map"},
+        {"type": "image", "src": "media/shipd/poster-5.webp?v=88138042", "size": [647, 1400], "alt": "Measure package dimensions from your phone with the camera"},
+        {"type": "image", "src": "media/shipd/poster-6.webp?v=4a95ce6f", "size": [647, 1400], "alt": "Remotely manage your mail at PackageX Mailroom"},
+        {"type": "image", "src": "media/shipd/poster-7.webp?v=392c959a", "size": [647, 1400], "alt": "Get package notifications before they even ship"}
       ]
     },
     {
@@ -89,16 +89,16 @@ const CONTENT = {
       ],
       object: "camera",
       frame: "dark",
-      screens: ["media/sight/screen-5.webp", "media/sight/screen-6.webp", "media/sight/screen-8.webp", "media/sight/screen-7.webp"],
+      screens: ["media/sight/screen-5.webp?v=d9a5d8f5", "media/sight/screen-6.webp?v=681c7253", "media/sight/screen-8.webp?v=6b06dc59", "media/sight/screen-7.webp?v=d2021f84"],
       media: [
-        {"type": "image", "src": "media/sight/poster-1.webp", "size": [788, 1400], "alt": "Sight: camera powered intelligence, automation and alerts, with live insights on a phone"},
-        {"type": "image", "src": "media/sight/poster-2.webp", "size": [788, 1400], "alt": "Smarter and faster decision making, real-time alerts and action, increased operational efficiency"},
-        {"type": "image", "src": "media/sight/poster-3.webp", "size": [788, 1400], "alt": "Industry compliant user privacy and a camera brand agnostic solution, with the alerts list on a phone"},
-        {"type": "image", "src": "media/sight/poster-4.webp", "size": [788, 1400], "alt": "Empowering office buildings, restaurants, malls, retail, education and more"},
-        {"type": "image", "src": "media/sight/poster-5.webp", "size": [788, 1400], "alt": "Live insights with current occupancy and occupancy per floor"},
-        {"type": "image", "src": "media/sight/poster-6.webp", "size": [788, 1400], "alt": "Real-time alerts such as traffic count exceeded, filtered by time"},
-        {"type": "image", "src": "media/sight/poster-7.webp", "size": [788, 1400], "alt": "Past insights with total visitors, average occupancy and peak hours"},
-        {"type": "image", "src": "media/sight/poster-8.webp", "size": [788, 1400], "alt": "Camera list with a heat map of a dining hall and its alert count"}
+        {"type": "image", "src": "media/sight/poster-1.webp?v=faa2d475", "size": [788, 1400], "alt": "Sight: camera powered intelligence, automation and alerts, with live insights on a phone"},
+        {"type": "image", "src": "media/sight/poster-2.webp?v=289db3d7", "size": [788, 1400], "alt": "Smarter and faster decision making, real-time alerts and action, increased operational efficiency"},
+        {"type": "image", "src": "media/sight/poster-3.webp?v=25f04a49", "size": [788, 1400], "alt": "Industry compliant user privacy and a camera brand agnostic solution, with the alerts list on a phone"},
+        {"type": "image", "src": "media/sight/poster-4.webp?v=307b81f8", "size": [788, 1400], "alt": "Empowering office buildings, restaurants, malls, retail, education and more"},
+        {"type": "image", "src": "media/sight/poster-5.webp?v=62574b59", "size": [788, 1400], "alt": "Live insights with current occupancy and occupancy per floor"},
+        {"type": "image", "src": "media/sight/poster-6.webp?v=b2989d4f", "size": [788, 1400], "alt": "Real-time alerts such as traffic count exceeded, filtered by time"},
+        {"type": "image", "src": "media/sight/poster-7.webp?v=45f954ed", "size": [788, 1400], "alt": "Past insights with total visitors, average occupancy and peak hours"},
+        {"type": "image", "src": "media/sight/poster-8.webp?v=325c0849", "size": [788, 1400], "alt": "Camera list with a heat map of a dining hall and its alert count"}
       ]
     },
     {
@@ -114,16 +114,16 @@ const CONTENT = {
       ],
       object: "gift",
       frame: "dark",
-      screens: ["media/salud/screen-camera.webp", "media/salud/screen-amount.webp", "media/salud/screen-sent.webp", "media/salud/screen-received.webp", "media/salud/screen-wallet.webp", "media/salud/screen-pass.webp", "media/salud/screen-home.webp"],
+      screens: ["media/salud/screen-camera.webp?v=7b44e4b6", "media/salud/screen-amount.webp?v=ed8dbf1e", "media/salud/screen-sent.webp?v=9328d995", "media/salud/screen-received.webp?v=fe110e6c", "media/salud/screen-wallet.webp?v=7dcc3da9", "media/salud/screen-pass.webp?v=8fa7c667", "media/salud/screen-home.webp?v=7898692e"],
       mediaNote: "Screens recreated from the Salud brand and app flow.",
       media: [
-        {"type": "image", "src": "media/salud/poster-home.webp", "size": [647, 1400], "alt": "Salud home screen: choose a friend to gift"},
-        {"type": "image", "src": "media/salud/poster-camera.webp", "size": [647, 1400], "alt": "Filming a birthday video gift with a party hat filter"},
-        {"type": "image", "src": "media/salud/poster-amount.webp", "size": [647, 1400], "alt": "Adding a $50 amount to the video and paying with Apple Pay"},
-        {"type": "image", "src": "media/salud/poster-sent.webp", "size": [647, 1400], "alt": "Your gift is on its way, sent to a friend"},
-        {"type": "image", "src": "media/salud/poster-received.webp", "size": [647, 1400], "alt": "You have received a gift: a video message with $50, ready to claim"},
-        {"type": "image", "src": "media/salud/poster-wallet.webp", "size": [647, 1400], "alt": "Gift balance card with an Add to Apple Wallet button"},
-        {"type": "image", "src": "media/salud/poster-pass.webp", "size": [647, 1400], "alt": "Salud virtual card in Apple Wallet with a $50 gifted balance"}
+        {"type": "image", "src": "media/salud/poster-home.webp?v=5b060ea1", "size": [647, 1400], "alt": "Salud home screen: choose a friend to gift"},
+        {"type": "image", "src": "media/salud/poster-camera.webp?v=81623fbc", "size": [647, 1400], "alt": "Filming a birthday video gift with a party hat filter"},
+        {"type": "image", "src": "media/salud/poster-amount.webp?v=bc50574a", "size": [647, 1400], "alt": "Adding a $50 amount to the video and paying with Apple Pay"},
+        {"type": "image", "src": "media/salud/poster-sent.webp?v=c87a460e", "size": [647, 1400], "alt": "Your gift is on its way, sent to a friend"},
+        {"type": "image", "src": "media/salud/poster-received.webp?v=f17cbb00", "size": [647, 1400], "alt": "You have received a gift: a video message with $50, ready to claim"},
+        {"type": "image", "src": "media/salud/poster-wallet.webp?v=77f9bac0", "size": [647, 1400], "alt": "Gift balance card with an Add to Apple Wallet button"},
+        {"type": "image", "src": "media/salud/poster-pass.webp?v=d83cb18c", "size": [647, 1400], "alt": "Salud virtual card in Apple Wallet with a $50 gifted balance"}
       ]
     },
     {
@@ -149,13 +149,13 @@ const CONTENT = {
       ],
       object: "gem",
       frame: "dark",
-      screens: ["media/tyslin/screen-market.webp", "media/tyslin/screen-wallet.webp", "media/tyslin/screen-detail.webp"],
+      screens: ["media/tyslin/screen-market.webp?v=95e10c8a", "media/tyslin/screen-wallet.webp?v=9dce034a", "media/tyslin/screen-detail.webp?v=940da644"],
       mediaNote: "Original App Store images. The 3D phones show the same screens, completed where the store images were cropped.",
       media: [
-        {"type": "image", "src": "media/tyslin/store-3.webp", "size": [788, 1400], "alt": "Market: live prices and 24 hour change for BTC, LTC, QTUM, DASH, ETH, BCH and TYS"},
-        {"type": "image", "src": "media/tyslin/store-4.webp", "size": [788, 1400], "alt": "Market details: BTC/USDT price chart with indicators and volume"},
-        {"type": "image", "src": "media/tyslin/store-1.webp", "size": [788, 1400], "alt": "Home: coin list with price trends"},
-        {"type": "image", "src": "media/tyslin/store-2.webp", "size": [788, 1400], "alt": "Wallet: current balance with deposit and withdraw"}
+        {"type": "image", "src": "media/tyslin/store-3.webp?v=b0e62d8e", "size": [788, 1400], "alt": "Market: live prices and 24 hour change for BTC, LTC, QTUM, DASH, ETH, BCH and TYS"},
+        {"type": "image", "src": "media/tyslin/store-4.webp?v=f0e4dc31", "size": [788, 1400], "alt": "Market details: BTC/USDT price chart with indicators and volume"},
+        {"type": "image", "src": "media/tyslin/store-1.webp?v=a66a54ba", "size": [788, 1400], "alt": "Home: coin list with price trends"},
+        {"type": "image", "src": "media/tyslin/store-2.webp?v=4a145a39", "size": [788, 1400], "alt": "Wallet: current balance with deposit and withdraw"}
       ]
     },
     {
@@ -170,14 +170,14 @@ const CONTENT = {
       ],
       object: "coin",
       frame: "dark",
-      screens: ["media/coinhunter/screen-hunt.webp", "media/coinhunter/screen-tap.webp", "media/coinhunter/screen-got.webp", "media/coinhunter/screen-wallet.webp", "media/coinhunter/screen-home.webp"],
+      screens: ["media/coinhunter/screen-hunt.webp?v=68ee839d", "media/coinhunter/screen-tap.webp?v=f5e43958", "media/coinhunter/screen-got.webp?v=a7e9c82a", "media/coinhunter/screen-wallet.webp?v=0d556ac1", "media/coinhunter/screen-home.webp?v=20754769"],
       mediaNote: "Screens recreated from the app concept.",
       media: [
-        {"type": "image", "src": "media/coinhunter/poster-home.webp", "size": [647, 1400], "alt": "Coin Hunter home: coins collected, wallet value and a Start hunting button"},
-        {"type": "image", "src": "media/coinhunter/poster-hunt.webp", "size": [647, 1400], "alt": "AR camera view of a street with crypto coins floating at different distances"},
-        {"type": "image", "src": "media/coinhunter/poster-tap.webp", "size": [647, 1400], "alt": "Tapping an Ethereum coin in AR to collect it"},
-        {"type": "image", "src": "media/coinhunter/poster-got.webp", "size": [647, 1400], "alt": "Coin collected: 0.0040 ETH added to the wallet"},
-        {"type": "image", "src": "media/coinhunter/poster-wallet.webp", "size": [647, 1400], "alt": "Wallet listing the Ethereum, Bitcoin, Litecoin, Dash, Bitcoin Cash and Qtum coins found"}
+        {"type": "image", "src": "media/coinhunter/poster-home.webp?v=2a292f48", "size": [647, 1400], "alt": "Coin Hunter home: coins collected, wallet value and a Start hunting button"},
+        {"type": "image", "src": "media/coinhunter/poster-hunt.webp?v=7feda630", "size": [647, 1400], "alt": "AR camera view of a street with crypto coins floating at different distances"},
+        {"type": "image", "src": "media/coinhunter/poster-tap.webp?v=b33ad268", "size": [647, 1400], "alt": "Tapping an Ethereum coin in AR to collect it"},
+        {"type": "image", "src": "media/coinhunter/poster-got.webp?v=1f21e0b1", "size": [647, 1400], "alt": "Coin collected: 0.0040 ETH added to the wallet"},
+        {"type": "image", "src": "media/coinhunter/poster-wallet.webp?v=f322fbb0", "size": [647, 1400], "alt": "Wallet listing the Ethereum, Bitcoin, Litecoin, Dash, Bitcoin Cash and Qtum coins found"}
       ]
     },
     {
