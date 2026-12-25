@@ -105,16 +105,16 @@ const CONTENT = {
       name: "Salud",
       category: "Fintech & AR",
       about: "Interactive digital gifting platform combining AR experiences with peer-to-peer payments.",
-      tech: ["Swift","SwiftUI","Snapchat CameraKit","Stripe","Apto Payments"],
+      tech: ["Swift","SwiftUI","Snapchat CameraKit","Stripe","Apto Payments","Apple Wallet"],
       points: [
         "Snapchat CameraKit integration for custom AR filters on gifted media.",
         "Secure peer-to-peer payments with Stripe and Apple Pay.",
         "Recipient flow to claim and convert gifted amounts to digital balance.",
-        "Receivers add the gifted amount to Apple Wallet."
+        "Apple Wallet integration: add the Salud virtual card and the gifted balance to Apple Wallet."
       ],
       object: "gift",
       frame: "dark",
-      screens: ["media/salud/screen-camera.webp", "media/salud/screen-amount.webp", "media/salud/screen-sent.webp", "media/salud/screen-received.webp", "media/salud/screen-wallet.webp", "media/salud/screen-home.webp"],
+      screens: ["media/salud/screen-camera.webp", "media/salud/screen-amount.webp", "media/salud/screen-sent.webp", "media/salud/screen-received.webp", "media/salud/screen-wallet.webp", "media/salud/screen-pass.webp", "media/salud/screen-home.webp"],
       mediaNote: "Screens recreated from the Salud brand and app flow.",
       media: [
         {"type": "image", "src": "media/salud/poster-home.webp", "size": [647, 1400], "alt": "Salud home screen: choose a friend to gift"},
@@ -122,7 +122,8 @@ const CONTENT = {
         {"type": "image", "src": "media/salud/poster-amount.webp", "size": [647, 1400], "alt": "Adding a $50 amount to the video and paying with Apple Pay"},
         {"type": "image", "src": "media/salud/poster-sent.webp", "size": [647, 1400], "alt": "Your gift is on its way, sent to a friend"},
         {"type": "image", "src": "media/salud/poster-received.webp", "size": [647, 1400], "alt": "You have received a gift: a video message with $50, ready to claim"},
-        {"type": "image", "src": "media/salud/poster-wallet.webp", "size": [647, 1400], "alt": "Gift balance card with an Add to Apple Wallet button"}
+        {"type": "image", "src": "media/salud/poster-wallet.webp", "size": [647, 1400], "alt": "Gift balance card with an Add to Apple Wallet button"},
+        {"type": "image", "src": "media/salud/poster-pass.webp", "size": [647, 1400], "alt": "Salud virtual card in Apple Wallet with a $50 gifted balance"}
       ]
     },
     {
@@ -147,7 +148,15 @@ const CONTENT = {
         "Multi-coin wallet with secure transaction handling."
       ],
       object: "gem",
-      media: []
+      frame: "dark",
+      screens: ["media/tyslin/screen-market.webp", "media/tyslin/screen-wallet.webp", "media/tyslin/screen-detail.webp"],
+      mediaNote: "Original App Store images. The 3D phones show the same screens, completed where the store images were cropped.",
+      media: [
+        {"type": "image", "src": "media/tyslin/store-3.webp", "size": [788, 1400], "alt": "Market: live prices and 24 hour change for BTC, LTC, QTUM, DASH, ETH, BCH and TYS"},
+        {"type": "image", "src": "media/tyslin/store-4.webp", "size": [788, 1400], "alt": "Market details: BTC/USDT price chart with indicators and volume"},
+        {"type": "image", "src": "media/tyslin/store-1.webp", "size": [788, 1400], "alt": "Home: coin list with price trends"},
+        {"type": "image", "src": "media/tyslin/store-2.webp", "size": [788, 1400], "alt": "Wallet: current balance with deposit and withdraw"}
+      ]
     },
     {
       name: "Coin Hunter",
@@ -156,10 +165,20 @@ const CONTENT = {
       tech: ["Swift","ARKit","SceneKit","REST APIs"],
       points: [
         "Immersive AR crypto hunting experience using ARKit.",
-        "Spatial tracking for real-world virtual coin placement."
+        "Spatial tracking for real-world virtual coin placement.",
+        "Tap a coin in AR to collect it and add it to the wallet."
       ],
       object: "coin",
-      media: []
+      frame: "dark",
+      screens: ["media/coinhunter/screen-hunt.webp", "media/coinhunter/screen-tap.webp", "media/coinhunter/screen-got.webp", "media/coinhunter/screen-wallet.webp", "media/coinhunter/screen-home.webp"],
+      mediaNote: "Screens recreated from the app concept.",
+      media: [
+        {"type": "image", "src": "media/coinhunter/poster-home.webp", "size": [647, 1400], "alt": "Coin Hunter home: coins collected, wallet value and a Start hunting button"},
+        {"type": "image", "src": "media/coinhunter/poster-hunt.webp", "size": [647, 1400], "alt": "AR camera view of a street with crypto coins floating at different distances"},
+        {"type": "image", "src": "media/coinhunter/poster-tap.webp", "size": [647, 1400], "alt": "Tapping an Ethereum coin in AR to collect it"},
+        {"type": "image", "src": "media/coinhunter/poster-got.webp", "size": [647, 1400], "alt": "Coin collected: 0.0040 ETH added to the wallet"},
+        {"type": "image", "src": "media/coinhunter/poster-wallet.webp", "size": [647, 1400], "alt": "Wallet listing the Ethereum, Bitcoin, Litecoin, Dash, Bitcoin Cash and Qtum coins found"}
+      ]
     },
     {
       name: "AR based POCs",
@@ -231,7 +250,7 @@ const CONTENT = {
     { group: "Core iOS", items: ["Swift","UIKit","SwiftUI","Xcode","iOS","AVFoundation","Memory Management","Multithreading"] },
     { group: "AR & Computer Vision", items: ["ARKit","SceneKit","RealityKit","Vision","CoreML","OCR","Image Processing","MLKit"] },
     { group: "Architecture & Patterns", items: ["MVVM","Clean Architecture","Coordinator","Factory","REST APIs","URLSession","JSON","Alamofire"] },
-    { group: "Cloud & Auth", items: ["AWS Amplify","Firebase","SSO","OAuth","Stripe","CameraKit"] },
+    { group: "Cloud & Auth", items: ["AWS Amplify","Firebase","SSO","OAuth","Stripe","Apple Wallet","CameraKit"] },
     { group: "Tools & Cross-Platform", items: ["Git","App Store Submission","React Native","JavaScript","VSCode","UI/UX"] }
   ],
   contact: {
