@@ -1,0 +1,231 @@
+// All text on the site lives here.
+// screens are the app screens on the 3D phones that break out of the ice (560 x 1212). frame is "light" or "dark".
+// media is the gallery under "See details". It takes images and videos, for example:
+//   { type: "image", src: "media/receive-1.jpg", size: [647, 1400], alt: "Label scan screen" }
+//   { type: "video", src: "media/coin-hunter.mp4", size: [1080, 1920], alt: "Coin found in AR" }
+// object is the 3D model inside the ice when a project has no screens: parcel, envelope, camera, gift, bag, gem, coin, sofa or phone.
+const CONTENT = {
+  intro: "Senior iOS engineer with 7+ years of experience, crafting enterprise-grade mobile experiences with Swift, SwiftUI, computer vision, ARKit and OCR systems",
+  status: "Available for opportunities",
+  work: [
+    {
+      name: "PackageX Receive",
+      category: "Enterprise Logistics",
+      about: "Enterprise logistics platform for mailrooms, package rooms, and pick-up/drop-off sites.",
+      tech: ["Swift","SwiftUI","UIKit","Vision","AVFoundation","AWS"],
+      points: [
+        "End-to-end iOS application powering mailrooms and package rooms globally.",
+        "OCR-based package scanning with on-device processing for fast label recognition.",
+        "Custom workflows for ingestion, tracking, retrieval, and self-service pickup.",
+        "Secure auth via AWS Cognito, Magic Link, OAuth, and SSO.",
+        "10K–12K package scans processed daily across 40+ countries."
+      ],
+      object: "parcel",
+      frame: "light",
+      screens: ["media/receive/screen-3.webp", "media/receive/screen-5.webp", "media/receive/screen-4.webp", "media/receive/screen-6.webp"],
+      media: [
+        {"type": "image", "src": "media/receive/poster-1-2.webp", "size": [1294, 1400], "alt": "PackageX Receive: bring package room operations forward. The items list on a phone, with label scanning, custom workflows, visual notifications, self-service pickup, internal label printing and multi-hop tracking"},
+        {"type": "image", "src": "media/receive/poster-3.webp", "size": [647, 1400], "alt": "AI-powered OCR scans a shipping label and extracts its data, even handwritten ones"},
+        {"type": "image", "src": "media/receive/poster-4.webp", "size": [647, 1400], "alt": "Item details to review, edit or add custom information"},
+        {"type": "image", "src": "media/receive/poster-5.webp", "size": [647, 1400], "alt": "Inbound items list where recipients scan, hold, forward or destroy items"},
+        {"type": "image", "src": "media/receive/poster-6.webp", "size": [647, 1400], "alt": "Signature collected at check out as proof of pickup"}
+      ]
+    },
+    {
+      name: "Mailroom by PackageX",
+      category: "Enterprise Logistics",
+      about: "OCR-based enterprise platform for managing inbound and outbound packages.",
+      tech: ["Swift","SwiftUI","UIKit","Vision","AVFoundation"],
+      points: [
+        "Automated label scanning via Vision and OCR from a single photo capture.",
+        "Package-recognition workflows with real-time backend synchronization.",
+        "Real-time notifications and proof-of-pickup system."
+      ],
+      object: "envelope",
+      frame: "dark",
+      screens: ["media/mailroom/screen-4.webp", "media/mailroom/screen-3.webp", "media/mailroom/screen-5.webp"],
+      media: [
+        {"type": "image", "src": "media/mailroom/poster-1-2.webp", "size": [1294, 1400], "alt": "Mailroom: your digital mailroom solution, managed without any data entry. The pickup list on a phone"},
+        {"type": "image", "src": "media/mailroom/poster-3.webp", "size": [647, 1400], "alt": "Packages list where recipients remotely scan, forward or destroy mail"},
+        {"type": "image", "src": "media/mailroom/poster-4.webp", "size": [647, 1400], "alt": "Camera reading a package label automatically, even handwritten ones"},
+        {"type": "image", "src": "media/mailroom/poster-5.webp", "size": [647, 1400], "alt": "Package details with custom information, pickup and notify buttons"}
+      ]
+    },
+    {
+      name: "Shipd",
+      category: "Package Tracking",
+      about: "One app for all your packages, inbound and outbound.",
+      tech: [],
+      pointsTitle: "What it does",
+      points: [
+        "Tracks every incoming shipment at a glance, with sent packages in one place.",
+        "Follows each shipment visually on a map, from pickup to delivery.",
+        "Measures package dimensions with the phone camera.",
+        "Manages mail held at a PackageX Mailroom: scan and send, forward, hold or destroy.",
+        "Notifies people about packages before they even ship."
+      ],
+      object: "phone",
+      frame: "light",
+      screens: ["media/shipd/screen-2.webp", "media/shipd/screen-4.webp", "media/shipd/screen-5.webp", "media/shipd/screen-6.webp", "media/shipd/screen-7.webp", "media/shipd/screen-3.webp", "media/shipd/screen-1.webp"],
+      media: [
+        {"type": "image", "src": "media/shipd/poster-1.webp", "size": [647, 1400], "alt": "Shipd welcome screen: your one app for all packages, inbound and outbound"},
+        {"type": "image", "src": "media/shipd/poster-2.webp", "size": [647, 1400], "alt": "Track all your incoming shipments at a glance"},
+        {"type": "image", "src": "media/shipd/poster-3.webp", "size": [647, 1400], "alt": "View sent packages in one place"},
+        {"type": "image", "src": "media/shipd/poster-4.webp", "size": [647, 1400], "alt": "Visually track each shipment on a map"},
+        {"type": "image", "src": "media/shipd/poster-5.webp", "size": [647, 1400], "alt": "Measure package dimensions from your phone with the camera"},
+        {"type": "image", "src": "media/shipd/poster-6.webp", "size": [647, 1400], "alt": "Remotely manage your mail at PackageX Mailroom"},
+        {"type": "image", "src": "media/shipd/poster-7.webp", "size": [647, 1400], "alt": "Get package notifications before they even ship"}
+      ]
+    },
+    {
+      name: "PackageX Sight",
+      category: "AI & Machine Learning",
+      about: "AI-powered analytics system for logistics site monitoring.",
+      tech: ["Swift","UIKit","MLKit","Vision","CoreML"],
+      points: [
+        "Computer vision features for real-time site analytics.",
+        "On-device ML inference for intelligent camera workflows."
+      ],
+      object: "camera",
+      frame: "dark",
+      screens: ["media/sight/screen-5.webp", "media/sight/screen-6.webp", "media/sight/screen-8.webp", "media/sight/screen-7.webp"],
+      media: [
+        {"type": "image", "src": "media/sight/poster-1.webp", "size": [788, 1400], "alt": "Sight: camera powered intelligence, automation and alerts, with live insights on a phone"},
+        {"type": "image", "src": "media/sight/poster-2.webp", "size": [788, 1400], "alt": "Smarter and faster decision making, real-time alerts and action, increased operational efficiency"},
+        {"type": "image", "src": "media/sight/poster-3.webp", "size": [788, 1400], "alt": "Industry compliant user privacy and a camera brand agnostic solution, with the alerts list on a phone"},
+        {"type": "image", "src": "media/sight/poster-4.webp", "size": [788, 1400], "alt": "Empowering office buildings, restaurants, malls, retail, education and more"},
+        {"type": "image", "src": "media/sight/poster-5.webp", "size": [788, 1400], "alt": "Live insights with current occupancy and occupancy per floor"},
+        {"type": "image", "src": "media/sight/poster-6.webp", "size": [788, 1400], "alt": "Real-time alerts such as traffic count exceeded, filtered by time"},
+        {"type": "image", "src": "media/sight/poster-7.webp", "size": [788, 1400], "alt": "Past insights with total visitors, average occupancy and peak hours"},
+        {"type": "image", "src": "media/sight/poster-8.webp", "size": [788, 1400], "alt": "Camera list with a heat map of a dining hall and its alert count"}
+      ]
+    },
+    {
+      name: "Salud",
+      category: "Fintech & AR",
+      about: "Interactive digital gifting platform combining AR experiences with peer-to-peer payments.",
+      tech: ["Swift","SwiftUI","Snapchat CameraKit","Stripe","Apto Payments"],
+      points: [
+        "Snapchat CameraKit integration for custom AR filters on gifted media.",
+        "Secure peer-to-peer payments with Stripe and Apple Pay.",
+        "Recipient flow to claim and convert gifted amounts to digital balance."
+      ],
+      object: "gift",
+      media: []
+    },
+    {
+      name: "Shop & Drop (Dubai Mall)",
+      category: "Retail",
+      about: "Customer facilitation solution for Emaar's The Dubai Mall.",
+      tech: ["Swift","UIKit","REST APIs"],
+      points: [
+        "Customer and Runner apps delivered in just 4 weeks.",
+        "Fully integrated into the Dubai Mall mobile ecosystem."
+      ],
+      object: "bag",
+      media: []
+    },
+    {
+      name: "Tyslin Messenger & Crypto Wallet",
+      category: "Crypto & Messaging",
+      about: "Cryptocurrency wallet for tokens and coins with messaging.",
+      tech: ["Swift","UIKit","Crypto APIs"],
+      points: [
+        "Integrated cryptocurrency APIs and wallet management systems.",
+        "Multi-coin wallet with secure transaction handling."
+      ],
+      object: "gem",
+      media: []
+    },
+    {
+      name: "Coin Hunter",
+      category: "AR & Crypto",
+      about: "AR-based cryptocurrency hunting experience using spatial tracking.",
+      tech: ["Swift","ARKit","SceneKit","REST APIs"],
+      points: [
+        "Immersive AR crypto hunting experience using ARKit.",
+        "Spatial tracking for real-world virtual coin placement."
+      ],
+      object: "coin",
+      media: []
+    },
+    {
+      name: "AR based POCs",
+      category: "Enterprise AR",
+      about: "Enterprise AR solutions for Home Depot, Staples, IKEA-style furniture, Hanna Andersson & more.",
+      tech: ["Swift","ARKit","SceneKit","RealityKit","MLKit"],
+      points: [
+        "Home Depot: AR flooring and curtain preview in real environments.",
+        "Staples: AR measurement POC for accurate room dimensions.",
+        "Hanna Andersson: Real-time AR try-on experience for apparel.",
+        "Furniture AR: IKEA-style product placement using ARKit.",
+        "Retail Scanner: Image recognition + AR overlay for product details."
+      ],
+      object: "sofa",
+      media: []
+    }
+  ],
+  stats: [
+    { value: "97%", label: "OCR accuracy on package labels, read in real time" },
+    { value: "15K+", label: "package scans every day" },
+    { value: "40+", label: "countries served" },
+    { value: "~0.1%", label: "crash rate across production apps, with 20K+ downloads" }
+  ],
+  jobs: [
+    {
+      period: "2026 – Present",
+      company: "Systems Limited",
+      role: "Senior iOS Engineer",
+      points: [
+        "Joined as Senior iOS Engineer, contributing to enterprise-grade mobile solutions."
+      ]
+    },
+    {
+      period: "2022 – 2025",
+      company: "PackageX Inc",
+      role: "Senior Software Developer · Remote",
+      points: [
+        "Architected scalable iOS apps using Swift, UIKit, and MVVM for logistics automation in 40+ countries.",
+        "Built real-time OCR pipeline using Vision and CoreML achieving up to 97% label recognition accuracy.",
+        "Designed camera workflows supporting 10K–15K+ package scans daily.",
+        "Optimized frame processing for improved low-light scanning reliability.",
+        "Maintained ~0.1% crash rate across production applications.",
+        "Applications reached 20K+ downloads."
+      ]
+    },
+    {
+      period: "2020 – 2022",
+      company: "VisionX Technologies",
+      role: "iOS / AR Developer",
+      points: [
+        "Developed AR-enabled iOS applications using ARKit, SceneKit, and RealityKit.",
+        "Implemented real-time computer vision and object detection systems.",
+        "Optimized AR rendering pipelines reducing scene latency by ~30%.",
+        "Built white-label mobile framework for 8+ enterprise clients including Staples and McDonald's."
+      ]
+    },
+    {
+      period: "2019",
+      company: "Reactive Space Pvt Ltd",
+      role: "Junior iOS Developer",
+      points: [
+        "Developed and maintained native iOS applications using UIKit and Swift.",
+        "Built reusable UI components and core features.",
+        "Contributed to AR-based mobile applications and improved performance stability."
+      ]
+    }
+  ],
+  skills: [
+    { group: "Core iOS", items: ["Swift","UIKit","SwiftUI","Xcode","iOS","AVFoundation","Memory Management","Multithreading"] },
+    { group: "AR & Computer Vision", items: ["ARKit","SceneKit","RealityKit","Vision","CoreML","OCR","Image Processing","MLKit"] },
+    { group: "Architecture & Patterns", items: ["MVVM","Clean Architecture","Coordinator","Factory","REST APIs","URLSession","JSON","Alamofire"] },
+    { group: "Cloud & Auth", items: ["AWS Amplify","Firebase","SSO","OAuth","Stripe","CameraKit"] },
+    { group: "Tools & Cross-Platform", items: ["Git","App Store Submission","React Native","JavaScript","VSCode","UI/UX"] }
+  ],
+  contact: {
+    email: "rjayhamza@gmail.com",
+    phone: "+92 310 538 1076",
+    linkedin: "https://www.linkedin.com/in/imhamzah",
+    github: "https://github.com/imhamzah"
+  }
+};

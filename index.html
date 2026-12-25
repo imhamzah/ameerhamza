@@ -1,1001 +1,320 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Ameer Hamza | iOS Engineer</title>
-  <style>
-    /* ── APPLE SYSTEM TOKENS ── */
-    :root {
-      --sf: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-
-      /* iOS System Colors */
-      --blue:       #007AFF;
-      --purple:     #5856D6;
-      --teal:       #32ADE6;
-      --green:      #34C759;
-      --orange:     #FF9500;
-      --red:        #FF3B30;
-      --pink:       #FF2D55;
-      --indigo:     #5E5CE6;
-
-      /* Grays — iOS semantic */
-      --label:          #000000;
-      --label-2:        #3C3C43;
-      --label-3:        #636366;
-      --label-4:        #8E8E93;
-      --fill:           rgba(120,120,128,0.12);
-      --fill-2:         rgba(120,120,128,0.08);
-      --separator:      rgba(60,60,67,0.12);
-      --bg:             #F2F2F7;
-      --bg-grouped:     #F2F2F7;
-      --surface:        #FFFFFF;
-      --surface-2:      rgba(255,255,255,0.72);
-
-      /* Gradients */
-      --grad-hero:      linear-gradient(145deg, #1C1C1E 0%, #2C2C2E 100%);
-      --grad-blue:      linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
-      --grad-teal:      linear-gradient(135deg, #32ADE6 0%, #007AFF 100%);
-      --grad-purple:    linear-gradient(135deg, #5856D6 0%, #FF2D55 100%);
-      --grad-orange:    linear-gradient(135deg, #FF9500 0%, #FF3B30 100%);
-      --grad-green:     linear-gradient(135deg, #34C759 0%, #32ADE6 100%);
-
-      /* Radius — iOS values */
-      --r-xs:   8px;
-      --r-sm:   12px;
-      --r-md:   16px;
-      --r-lg:   22px;
-      --r-xl:   28px;
-
-      /* Shadows */
-      --shadow-card: 0 2px 20px rgba(0,0,0,0.08), 0 0 0 0.5px rgba(0,0,0,0.04);
-      --shadow-float: 0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
-    }
-
-    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-
-    body {
-      font-family: var(--sf);
-      background: var(--bg-grouped);
-      color: var(--label);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    a { text-decoration:none; color:inherit; }
-    ul { list-style:none; }
-
-    /* ── NAV BAR — iOS translucent ── */
-    .navbar {
-      position: fixed;
-      top: 0; left: 0; right: 0; z-index: 200;
-      height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      background: rgba(242,242,247,0.82);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 0.5px solid var(--separator);
-      transition: background 0.3s;
-    }
-    .navbar.dark-nav {
-      background: rgba(28,28,30,0.82);
-      border-bottom-color: rgba(255,255,255,0.1);
-    }
-    .nav-brand {
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      color: var(--label);
-    }
-    .navbar.dark-nav .nav-brand { color: #fff; }
-    .nav-brand span { color: var(--blue); }
-    .nav-links { display:flex; gap:2px; }
-    .nav-links a {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--blue);
-      padding: 6px 12px;
-      border-radius: 20px;
-      transition: background 0.18s;
-    }
-    .nav-links a:hover { background: rgba(0,122,255,0.1); }
-    .navbar.dark-nav .nav-links a:hover { background: rgba(0,122,255,0.2); }
-
-    /* ── HERO — App Store "Today" card style ── */
-    .hero {
-      min-height: 100vh;
-      background: var(--grad-hero);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 80px 28px 56px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Subtle mesh/noise texture */
-    .hero::before {
-      content:'';
-      position:absolute; inset:0;
-      background:
-        radial-gradient(ellipse 80% 60% at 80% 20%, rgba(0,122,255,0.25) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 10% 80%, rgba(88,86,214,0.2) 0%, transparent 55%),
-        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(50,173,230,0.08) 0%, transparent 50%);
-      pointer-events:none;
-    }
-
-    /* Floating iOS-style icons in background */
-    .hero-orbs {
-      position:absolute; inset:0; pointer-events:none; overflow:hidden;
-    }
-    .orb {
-      position:absolute;
-      border-radius: var(--r-xl);
-      display:flex; align-items:center; justify-content:center;
-      font-size: 2rem;
-      animation: orbFloat var(--dur, 9s) ease-in-out infinite;
-      animation-delay: var(--delay, 0s);
-      opacity: 0.18;
-      filter: blur(0.5px);
-    }
-    .orb-1  { width:72px;height:72px; background:var(--grad-blue);   top:14%; left:8%;   --dur:11s; --delay:-2s; }
-    .orb-2  { width:56px;height:56px; background:var(--grad-purple); top:28%; right:10%; --dur:8s;  --delay:-5s; }
-    .orb-3  { width:64px;height:64px; background:var(--grad-orange); top:60%; left:15%;  --dur:13s; --delay:-1s; }
-    .orb-4  { width:48px;height:48px; background:var(--grad-green);  top:20%; right:30%; --dur:10s; --delay:-7s; }
-    .orb-5  { width:80px;height:80px; background:var(--grad-teal);   top:70%; right:8%;  --dur:12s; --delay:-3s; }
-
-    @keyframes orbFloat {
-      0%,100% { transform:translateY(0) rotate(0deg) scale(1); }
-      33%      { transform:translateY(-18px) rotate(8deg) scale(1.05); }
-      66%      { transform:translateY(10px) rotate(-5deg) scale(0.97); }
-    }
-
-    /* App Store eyebrow */
-    .hero-eyebrow {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
-      margin-bottom: 12px;
-      animation: fadeUp 0.7s ease both;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.8rem, 9vw, 5rem);
-      font-weight: 800;
-      letter-spacing: -2px;
-      line-height: 1.0;
-      color: #fff;
-      margin-bottom: 14px;
-      animation: fadeUp 0.7s 0.1s ease both;
-    }
-    .hero h1 em {
-      font-style:normal;
-      background: var(--grad-blue);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-      background-clip:text;
-    }
-
-    .hero-tagline {
-      font-size: 1rem;
-      color: rgba(255,255,255,0.55);
-      line-height: 1.6;
-      max-width: 400px;
-      margin-bottom: 32px;
-      font-weight: 400;
-      animation: fadeUp 0.7s 0.2s ease both;
-    }
-
-    /* iOS pill stats row */
-    .hero-pills {
-      display:flex; flex-wrap:wrap; gap:10px;
-      margin-bottom: 36px;
-      animation: fadeUp 0.7s 0.3s ease both;
-    }
-    .pill {
-      display:inline-flex; align-items:center; gap:7px;
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(10px);
-      border: 0.5px solid rgba(255,255,255,0.18);
-      padding: 8px 16px;
-      border-radius: 30px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #fff;
-    }
-    .pill-dot {
-      width: 7px; height: 7px; border-radius:50%;
-    }
-
-    /* CTA buttons */
-    .hero-cta {
-      display:flex; gap:12px; flex-wrap:wrap;
-      animation: fadeUp 0.7s 0.4s ease both;
-    }
-    .btn-ios {
-      display:inline-flex; align-items:center; gap:8px;
-      padding: 13px 26px; border-radius: 30px;
-      font-size: 0.95rem; font-weight: 600;
-      transition: all 0.22s; cursor:pointer; border:none;
-    }
-    .btn-ios-primary {
-      background: var(--blue);
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(0,122,255,0.45);
-    }
-    .btn-ios-primary:hover {
-      background: #0066DD;
-      transform: scale(1.03);
-      box-shadow: 0 8px 24px rgba(0,122,255,0.5);
-    }
-    .btn-ios-ghost {
-      background: rgba(255,255,255,0.12);
-      backdrop-filter:blur(10px);
-      border: 0.5px solid rgba(255,255,255,0.25);
-      color: #fff;
-    }
-    .btn-ios-ghost:hover {
-      background: rgba(255,255,255,0.2);
-      transform: scale(1.03);
-    }
-
-    @keyframes fadeUp {
-      from { opacity:0; transform:translateY(20px); }
-      to   { opacity:1; transform:translateY(0); }
-    }
-
-    /* ── SECTION LAYOUT ── */
-    .section {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 64px 20px;
-      opacity:0; transform:translateY(24px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-    .section.visible { opacity:1; transform:translateY(0); }
-
-    /* Large Title — iOS Navigation style */
-    .large-title {
-      font-size: clamp(1.9rem, 4vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -1px;
-      color: var(--label);
-      margin-bottom: 6px;
-    }
-    .section-sub {
-      font-size: 0.9rem;
-      color: var(--label-4);
-      margin-bottom: 28px;
-      font-weight: 400;
-    }
-
-    /* ── SKILLS — iOS grouped list style ── */
-    .skills-groups {
-      display:flex; flex-direction:column; gap:8px;
-    }
-    .skill-group {
-      background: var(--surface);
-      border-radius: var(--r-lg);
-      overflow:hidden;
-      box-shadow: var(--shadow-card);
-    }
-    .skill-group-header {
-      padding: 12px 18px 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--label-4);
-    }
-    .skill-chips {
-      display:flex; flex-wrap:wrap; gap:8px;
-      padding: 4px 18px 18px;
-    }
-    .skill-chip {
-      display:inline-flex; align-items:center; gap:6px;
-      padding: 7px 14px;
-      border-radius: var(--r-sm);
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: #fff;
-      transition: transform 0.2s, box-shadow 0.2s;
-      cursor: default;
-    }
-    .skill-chip:hover {
-      transform: scale(1.06) translateY(-1px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
-    }
-
-    /* ── PROJECTS — flat grouped list, iOS Settings style ── */
-    .projects-list {
-      background: var(--surface);
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-    }
-    .project-card {
-      display: block;
-      border-bottom: 0.5px solid var(--separator);
-      transition: background 0.18s;
-    }
-    .project-card:last-child { border-bottom: none; }
-    .project-card:hover { background: var(--fill-2); }
-    .project-banner { display:none; }
-    .project-body {
-      padding: 20px 22px;
-    }
-    .project-top {
-      display:flex; align-items:center;
-      gap:14px; margin-bottom:10px;
-    }
-    .project-icon-wrap {
-      width:42px; height:42px; border-radius:10px;
-      display:flex; align-items:center; justify-content:center;
-      font-size:1.2rem; flex-shrink:0;
-      box-shadow: 0 1px 6px rgba(0,0,0,0.12);
-    }
-    .project-meta { flex:1; }
-    .project-name {
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      color: var(--label);
-      margin-bottom:1px;
-    }
-    .project-cat {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--label-4);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .project-desc {
-      font-size: 0.875rem;
-      color: var(--label-3);
-      margin-bottom: 10px;
-      line-height: 1.55;
-    }
-    .project-tags {
-      display:flex; flex-wrap:wrap; gap:6px;
-      margin-bottom: 12px;
-    }
-    .project-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--blue);
-      background: rgba(0,122,255,0.1);
-      padding: 3px 10px;
-      border-radius: 20px;
-    }
-    .project-bullets {
-      display:flex; flex-direction:column; gap:5px;
-    }
-    .project-bullets li {
-      font-size: 0.82rem;
-      color: var(--label-3);
-      display:flex; gap:8px; align-items:flex-start; line-height:1.5;
-    }
-    .project-bullets li::before {
-      content:'';
-      width:5px; height:5px; border-radius:50%;
-      background: var(--blue);
-      flex-shrink:0; margin-top:6px;
-    }
-
-    /* ── EXPERIENCE — iOS Settings grouped style ── */
-    .exp-list {
-      display:flex; flex-direction:column; gap:14px;
-    }
-    .exp-card {
-      background: var(--surface);
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow-card);
-      overflow:hidden;
-      transition: transform 0.25s cubic-bezier(0.34,1.3,0.64,1), box-shadow 0.25s;
-    }
-    .exp-card:hover {
-      transform: translateY(-4px) scale(1.008);
-      box-shadow: var(--shadow-float);
-    }
-    .exp-header {
-      padding: 20px 22px 16px;
-      display:flex; align-items:center; gap:16px;
-    }
-    .exp-logo {
-      width:52px; height:52px; border-radius:14px;
-      display:flex; align-items:center; justify-content:center;
-      font-size:1.5rem; flex-shrink:0;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }
-    .exp-info { flex:1; }
-    .exp-company {
-      font-size: 1.05rem; font-weight: 700; letter-spacing:-0.3px;
-      color: var(--label); margin-bottom:2px;
-    }
-    .exp-role {
-      font-size: 0.85rem; font-weight:500;
-      color: var(--label-3);
-    }
-    .exp-badge {
-      font-size: 0.75rem; font-weight: 700;
-      padding: 5px 12px; border-radius: 20px;
-      white-space: nowrap;
-    }
-    .exp-badge.current {
-      background: rgba(52,199,89,0.12);
-      color: var(--green);
-    }
-    .exp-badge.past {
-      background: var(--fill);
-      color: var(--label-4);
-    }
-    .exp-divider {
-      height: 0.5px;
-      background: var(--separator);
-      margin: 0 22px;
-    }
-    .exp-bullets {
-      padding: 16px 22px 20px;
-      display:flex; flex-direction:column; gap:10px;
-    }
-    .exp-bullets li {
-      font-size: 0.875rem; color: var(--label-3);
-      display:flex; gap:12px; align-items:flex-start; line-height:1.55;
-    }
-    .exp-bullet-icon {
-      width:22px; height:22px; border-radius:6px;
-      background: rgba(0,122,255,0.1);
-      display:flex; align-items:center; justify-content:center;
-      flex-shrink:0; margin-top:1px;
-      font-size: 0.65rem; color: var(--blue); font-weight:700;
-    }
-
-    /* ── CONTACT ── */
-    .contact-grid {
-      display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
-      gap:14px;
-    }
-    .contact-card {
-      background: var(--surface);
-      border-radius: var(--r-lg);
-      box-shadow: var(--shadow-card);
-      padding: 22px;
-      display:flex; align-items:center; gap:16px;
-      cursor:pointer;
-      transition: transform 0.25s cubic-bezier(0.34,1.3,0.64,1), box-shadow 0.25s;
-      border:none;
-      text-align:left;
-      width:100%;
-      text-decoration:none;
-      color:inherit;
-    }
-    .contact-card:hover {
-      transform: scale(1.03) translateY(-2px);
-      box-shadow: var(--shadow-float);
-    }
-    .contact-icon-wrap {
-      width:48px; height:48px; border-radius:13px;
-      display:flex; align-items:center; justify-content:center;
-      font-size:1.3rem; flex-shrink:0;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }
-    .contact-label {
-      font-size:0.72rem; font-weight:700; letter-spacing:0.5px;
-      text-transform:uppercase; color:var(--label-4); margin-bottom:3px;
-    }
-    .contact-value {
-      font-size:0.9rem; font-weight:600; color:var(--label);
-    }
-    /* chevron */
-    .contact-chevron {
-      margin-left:auto; color:var(--label-4); font-size:0.9rem; flex-shrink:0;
-    }
-
-    /* ── PHONE MODAL ── */
-    .modal-backdrop {
-      display:none; position:fixed; inset:0; z-index:500;
-      background: rgba(0,0,0,0.4);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      align-items:flex-end; justify-content:center;
-      padding-bottom: 12px;
-    }
-    .modal-backdrop.open { display:flex; }
-    .modal-sheet {
-      background: rgba(242,242,247,0.95);
-      backdrop-filter: saturate(180%) blur(30px);
-      -webkit-backdrop-filter: saturate(180%) blur(30px);
-      border-radius: var(--r-xl);
-      width: min(360px, calc(100vw - 24px));
-      overflow:hidden;
-      animation: sheetUp 0.38s cubic-bezier(0.34,1.56,0.64,1) both;
-    }
-    @keyframes sheetUp {
-      from { opacity:0; transform:translateY(60px) scale(0.95); }
-      to   { opacity:1; transform:translateY(0) scale(1); }
-    }
-    .modal-header {
-      text-align:center;
-      padding: 24px 24px 16px;
-      border-bottom: 0.5px solid var(--separator);
-    }
-    .modal-title {
-      font-size:0.72rem; font-weight:700; letter-spacing:0.5px;
-      text-transform:uppercase; color:var(--label-4); margin-bottom:4px;
-    }
-    .modal-phone {
-      font-size:1.1rem; font-weight:700; color:var(--label);
-    }
-    .modal-actions { padding:10px 14px; display:flex; flex-direction:column; gap:1px; }
-    .modal-btn {
-      display:flex; align-items:center; gap:14px;
-      padding: 16px 16px;
-      background: var(--surface);
-      border:none; width:100%; cursor:pointer;
-      font-family:var(--sf); font-size:1rem; font-weight:500;
-      color: var(--blue);
-      text-decoration:none;
-      transition: background 0.15s;
-    }
-    .modal-btn:first-child { border-radius: 14px 14px 0 0; }
-    .modal-btn:last-of-type { border-radius: 0 0 14px 14px; }
-    .modal-btn:only-child { border-radius: 14px; }
-    .modal-btn:hover { background: rgba(0,122,255,0.06); }
-    .modal-btn .modal-btn-icon {
-      width:36px; height:36px; border-radius:9px;
-      display:flex; align-items:center; justify-content:center; font-size:1.1rem;
-    }
-    .modal-btn-text { flex:1; text-align:left; }
-    .modal-btn-title { font-size:0.95rem; font-weight:600; display:block; }
-    .modal-btn-sub { font-size:0.78rem; color:var(--label-4); display:block; margin-top:1px; }
-    .modal-separator { height:0.5px; background:var(--separator); margin:0; }
-    .modal-cancel {
-      margin: 10px 14px 0;
-      background: var(--surface);
-      border:none; width:calc(100% - 28px);
-      padding:17px; border-radius:14px;
-      font-family:var(--sf); font-size:1rem; font-weight:700;
-      color: var(--blue); cursor:pointer;
-      transition: background 0.15s;
-    }
-    .modal-cancel:hover { background:var(--fill); }
-
-    /* ── FOOTER ── */
-    footer {
-      text-align:center;
-      padding:28px 20px 40px;
-      font-size:0.82rem;
-      color:var(--label-4);
-      border-top:0.5px solid var(--separator);
-    }
-
-    /* ── RESPONSIVE ── */
-    @media(max-width:600px){
-      .hero { padding:72px 20px 48px; }
-      .hero h1 { font-size:2.6rem; letter-spacing:-1.5px; }
-      .nav-links { display:none; }
-
-    }
-    @media(prefers-reduced-motion:reduce){
-      *,*::before,*::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ameer Hamza | Senior iOS Engineer</title>
+<meta name="description" content="Senior iOS engineer with 7+ years of experience in Swift, SwiftUI, computer vision, ARKit and OCR. See the apps, results and AR work of Ameer Hamza.">
+<meta property="og:title" content="Ameer Hamza | Senior iOS Engineer">
+<meta property="og:description" content="Senior iOS engineer with 7+ years of experience in Swift, SwiftUI, computer vision, ARKit and OCR. See the apps, results and AR work of Ameer Hamza.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imhamzah.github.io/ameerhamza/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23172c57'/%3E%3Cpath d='M8 23V11l3-3h2l3 3v12M8 17h8M20 8v15M26 8v15M20 16h6' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#171b26;--hot:#c93a0e;--unit:90svh}
+:root.cold{--ink:#fff;--hot:#ffd9c7}
+:root.night{color-scheme:dark;--ink:#f3f6fb;--hot:#ff8a5c}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:#b4bac7;color:var(--ink);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+#track{height:calc(var(--len,22)*var(--unit) + 100svh)}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wire path{fill:none;stroke:var(--ink);stroke-width:1.2}#wire circle{fill:var(--hot)}
+nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:4px;padding:12px max(3vw,12px)}
+nav b{margin-right:auto;font-weight:650;font-size:18px}
+nav a,nav button{height:44px;padding:0 13px;display:flex;align-items:center;border:0;border-radius:6px;background:none;color:inherit;font:550 15px "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.cold nav button{color:#171b26!important}
+nav button{background:var(--ink);color:#fff;margin-left:6px}
+.night nav button{color:#171b26}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.p{position:absolute;z-index:2;opacity:0;visibility:hidden}
+h1,h2{font-weight:620;letter-spacing:-.035em;line-height:1}
+h1{font-size:clamp(56px,9.5vw,150px)}
+h2{font-size:clamp(36px,4.6vw,70px)}
+.p p{max-width:44ch;margin-top:14px}
+.hero{left:max(4vw,18px);bottom:7svh;opacity:1;visibility:visible}
+.hero p{font-size:clamp(17px,1.45vw,21px);max-width:44ch;line-height:1.4}
+.hero .ok{display:flex;align-items:center;gap:9px;font-weight:650;margin-top:12px}.hero .ok::before{content:"";width:10px;height:10px;border-radius:50%;background:#12833c}
+.work{top:50%;translate:0 -50%;width:min(38vw,520px)}
+.work.l{left:max(5vw,18px)}.work.r{right:max(3vw,18px)}
+.work .cat{color:var(--hot);font-weight:650;margin:0 0 10px}
+.work ul{list-style:none;padding:0;margin-top:16px;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px;font-weight:600}
+.open{margin-top:20px;height:46px;padding:0 20px;border:0;border-radius:6px;background:#fff;color:#171b26;font:620 16px "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+.stat{left:0;right:0;bottom:13svh;text-align:center}
+.stat p{margin-inline:auto;font-size:clamp(20px,2.3vw,34px);line-height:1.25;max-width:26ch}
+.job{left:max(6vw,18px);top:13svh;width:min(980px,88vw)}
+.job time{display:block;color:var(--hot);font-weight:650;font-size:20px;margin-bottom:10px}
+.job p{font-size:clamp(17px,1.5vw,22px);font-weight:600}
+.job ul{margin-top:18px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px}
+.job li{border-top:1px solid #ffffff40;padding-top:10px}
+.skills{left:max(6vw,18px);top:50%;translate:0 -50%;width:min(54vw,760px)}
+.skills dl{margin-top:22px;display:grid;gap:13px}
+.skills dt{color:var(--hot);font-weight:650}
+.skills dd{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.4}
+dialog{margin:0 0 0 auto;width:min(620px,100vw);max-width:none;height:100dvh;max-height:none;border:0;padding:28px clamp(18px,4vw,44px) 44px;background:#f7f9fd;color:#171b26;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0b142bb0}
+dialog .x{position:sticky;top:0;float:right;height:44px;padding:0 18px;border:0;border-radius:6px;background:#171b26;color:#fff;font:620 16px "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+dialog .cat{color:#b5330b;font-weight:650;padding-top:10px;margin-bottom:12px}
+dialog h2{font-size:clamp(34px,5vw,50px);clear:both}
+dialog h3{font-size:19px;font-weight:650;margin:28px 0 8px}
+dialog .about{font-size:20px;line-height:1.4;margin-top:16px}
+dialog ul{padding-left:20px}dialog li{margin-bottom:8px}
+dialog.wide{width:min(1080px,100vw)}
+dialog.wide .about,dialog.wide .pts,dialog.wide .tech{max-width:62ch}
+.shots{display:flex;align-items:center;gap:8px;margin-top:26px}.shots h3{margin:0 auto 0 0}
+.shots button{height:44px;padding:0 16px;border:0;border-radius:6px;background:#dfe6f3;color:#171b26;font:620 15px "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+.shots button:disabled{opacity:.45;cursor:default}
+.media{--pad:clamp(18px,4vw,44px);position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);margin:14px calc(-1*var(--pad)) 0;padding:6px var(--pad) 26px;scrollbar-width:thin}
+.media>*{flex:none;display:block;height:clamp(360px,66svh,680px);width:auto;max-width:none;border-radius:20px;scroll-snap-align:start;background:#dfe5f0;box-shadow:0 10px 24px -10px #1b2a5059}
+.end{left:0;right:0;bottom:15svh;text-align:center;padding-inline:18px}
+.end p{margin-inline:auto;font-size:20px}
+.end div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.end a{min-height:48px;padding:0 20px;display:flex;align-items:center;border-radius:6px;background:#f3f6fb;color:#171b26;font-weight:620;text-decoration:none}
+.end a:first-child{background:#ff6a35}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){
+ nav a{display:none}
+ .work,.work.l,.work.r{left:18px;right:18px;width:auto;top:auto;bottom:4svh;translate:none}
+ .work p{margin-top:10px;font-size:16px}
+ .job{top:10svh}.job ul{grid-template-columns:minmax(0,1fr);gap:7px;font-size:15px;line-height:1.4;margin-top:12px}.job li{padding-top:7px}
+ .skills{top:auto;bottom:4svh;translate:none;left:18px;right:18px;width:auto}.skills dl{gap:7px;margin-top:12px}.skills dt{font-size:15px}.skills dd{font-size:15px}
+ .open{margin-top:14px}
+ .shots button{display:none}.media>*{height:min(62svh,560px)}
+ h1{font-size:17.5vw}
+ .hero{right:18px;bottom:4svh}.hero p{font-size:16px}
+}
+.flat #track{height:auto}.flat #stage{position:static;height:auto;overflow:visible;padding:80px 0}.flat .p{position:static;opacity:1;visibility:visible;translate:none;width:auto;padding:28px 5vw;text-align:left}.flat #gl,.flat #wire,.flat #play{display:none}.flat .sr{position:static;width:auto;height:auto;clip-path:none}
+</style>
 </head>
 <body>
-
-<!-- NAVBAR -->
-<nav class="navbar dark-nav" id="navbar">
-  <div class="nav-brand">Ameer<span>.</span></div>
-  <div class="nav-links">
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<header class="hero" id="hero">
-  <div class="hero-orbs">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="orb orb-4"></div>
-    <div class="orb orb-5"></div>
-  </div>
-
-  <div class="hero-eyebrow">
-    <svg width="14" height="17" viewBox="0 0 814 1000" fill="rgba(255,255,255,0.5)" style="display:inline-block;vertical-align:middle;margin-right:6px;margin-bottom:2px" xmlns="http://www.w3.org/2000/svg"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.8 135.4-317.9 268.7-317.9 100.5 0 184 66.8 245.8 66.8 59.2 0 152-71 265.1-71 43.6 0 156 4 232.5 76.4zm-187.2-171.4c56.5-67.1 97-161.3 97-255.5 0-13.4-1.3-26.7-3.9-37.9-92.8 3.2-202.6 62.2-268.7 140.3-51.6 60.3-100.5 154.6-100.5 250.2 0 14.1 2.6 27.4 3.2 31.9 5.8 1.3 15.4 2.6 24.9 2.6 83.5 0 188.8-56.5 248-131.6z"/></svg>
-    Senior iOS Engineer · Portfolio
-  </div>
-
-  <h1>Ameer<br><em>Hamza</em></h1>
-
-  <p class="hero-tagline">Senior iOS Engineer crafting enterprise-grade mobile experiences with Swift, SwiftUI, Computer Vision, ARKit & OCR Systems.</p>
-
-  <div class="hero-pills">
-    <div class="pill"><div class="pill-dot" style="background:var(--green)"></div>Available for Opportunities</div>
-    <div class="pill">7+ Years Experience</div>
-    <div class="pill">40+ Countries Served</div>
-    <div class="pill">97% OCR Accuracy</div>
-    <div class="pill">15K+ Daily Scans</div>
-  </div>
-
-  <div class="hero-cta">
-    <a href="#projects" class="btn-ios btn-ios-primary">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      View Projects
-    </a>
-    <a href="#contact" class="btn-ios btn-ios-ghost">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      Get in Touch
-    </a>
-  </div>
-</header>
-
-<!-- SKILLS -->
-<section class="section" id="skills">
-  <h2 class="large-title">Skills</h2>
-  <p class="section-sub">Technologies & frameworks I work with daily</p>
-  <div class="skills-groups" id="skills-container"></div>
-</section>
-
-<!-- PROJECTS -->
-<section class="section" id="projects">
-  <h2 class="large-title">Projects</h2>
-  <p class="section-sub">Apps & platforms I've shipped</p>
-  <div class="projects-list" id="projects-container"></div>
-</section>
-
-<!-- EXPERIENCE -->
-<section class="section" id="experience">
-  <h2 class="large-title">Experience</h2>
-  <p class="section-sub">Where I've built my craft</p>
-  <div class="exp-list" id="exp-container"></div>
-</section>
-
-<!-- CONTACT -->
-<section class="section" id="contact">
-  <h2 class="large-title">Get in Touch</h2>
-  <p class="section-sub">Let's build something great together</p>
-  <div class="contact-grid" id="contact-container"></div>
-</section>
-
-<footer>© 2026 Ameer Hamza · Built with Swift-inspired precision</footer>
-
-<!-- PHONE MODAL (iOS Action Sheet style) -->
-<div class="modal-backdrop" id="phone-modal" onclick="closeModal(event)">
-  <div class="modal-sheet" onclick="event.stopPropagation()">
-    <div class="modal-header">
-      <div class="modal-title">Contact</div>
-      <div class="modal-phone">+92 310 538 1076</div>
-    </div>
-    <div class="modal-actions">
-      <a href="https://wa.me/923105381076" target="_blank" class="modal-btn">
-        <div class="modal-btn-icon" style="background:rgba(37,211,102,0.15)">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        </div>
-        <div class="modal-btn-text">
-          <span class="modal-btn-title">WhatsApp</span>
-          <span class="modal-btn-sub">Open in WhatsApp</span>
-        </div>
-      </a>
-      <div class="modal-separator"></div>
-      <a href="tel:+923105381076" class="modal-btn">
-        <div class="modal-btn-icon" style="background:rgba(0,122,255,0.12)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.63a16 16 0 006.29 6.29l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-        </div>
-        <div class="modal-btn-text">
-          <span class="modal-btn-title">Call Directly</span>
-          <span class="modal-btn-sub">Open Phone</span>
-        </div>
-      </a>
-    </div>
-    <button class="modal-cancel" onclick="closeModal()">Cancel</button>
-    <div style="height:8px"></div>
-  </div>
-</div>
-
+<main id="track"><div id="stage">
+<canvas id="gl" aria-hidden="true"></canvas><svg id="wire" aria-hidden="true"><path/><circle r="4"/></svg>
+<nav aria-label="Sections"><b>Ameer Hamza</b><a href="#work" data-s="2.45">Work</a><a href="#results" data-s="11">Results</a><a href="#experience" data-s="13.95">Experience</a><a href="#skills" data-s="21">Skills</a><a href="#contact" data-s="18.4">Contact</a><button id="play" type="button">Play</button></nav>
+<header class="p hero" data-r="-1,.75"><h1>Ameer<br>Hamza</h1><p id="intro"></p><p class="ok" id="ok"></p></header>
+<div id="panels"></div>
+</div></main>
+<dialog id="more" aria-labelledby="mt"></dialog>
+<script src="content.js"></script>
 <script>
-  // ─── DATA ───────────────────────────────────────────────
+const TL=(()=>{const n=CONTENT.work.length,E=2.35+n,X=E+CONTENT.stats.length,Y=X+.35+1.1*CONTENT.jobs.length,Z=Y+1.8;return{E,X,Y,Z,L:Z+1.2}})();
+{
+const {work,stats,jobs,skills,contact:c}=CONTENT,$=s=>document.querySelector(s),f=x=>x.toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,x=>`&#${x.charCodeAt(0)};`),li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,{E,X,Y,Z,L}=TL;
+document.documentElement.style.setProperty('--len',L);
+$('#intro').textContent=CONTENT.intro;$('#ok').textContent=CONTENT.status;
+const tel=c.phone.replace(/[^+\d]/g,'');
+$('#panels').innerHTML=
+ work.map((w,i)=>`<article class="p work ${i%2?'r':'l'}" data-r="${f(2.15+i)},${f(2.85+i)}"><p class="cat">${esc(w.category)}</p><h2>${esc(w.name)}</h2><p>${esc(w.about)}</p>${w.tech.length?li(w.tech):''}<button class="open" type="button" data-open="${i}">See details</button></article>`).join('')+
+ stats.map((s,i)=>`<section class="p stat" data-r="${f(E+.35+i)},${f(E+1.05+i)}"><h2 class="sr">${esc(s.value)}</h2><p>${esc(s.label)}</p></section>`).join('')+
+ jobs.map((j,i)=>`<section class="p job" data-r="${f(X+.35+i*1.1)},${f(X+1.2+i*1.1)}"><time>${esc(j.period)}</time><h2>${esc(j.company)}</h2><p>${esc(j.role)}</p>${li(j.points)}</section>`).join('')+
+ `<section class="p skills" data-r="${f(Y+.25)},${f(Y+1.55)}"><h2>Skills</h2><dl>${skills.map(g=>`<div><dt>${esc(g.group)}</dt><dd>${g.items.map(esc).join(', ')}</dd></div>`).join('')}</dl></section>`+
+ `<footer class="p end" data-r="${f(Z+.3)},999"><h2 class="sr">Let's talk</h2><p>${esc(CONTENT.status)}</p><div><a href="mailto:${esc(c.email)}">${esc(c.email)}</a><a href="https://wa.me/${tel.slice(1)}">WhatsApp</a><a href="tel:${tel}">${esc(c.phone)}</a><a href="${esc(c.linkedin)}">LinkedIn</a><a href="${esc(c.github)}">GitHub</a></div></footer>`;
+const at={work:2.5,results:E+.7,experience:X+.75,skills:Y+.9,contact:Z+.9};
+document.querySelectorAll('nav a').forEach(a=>a.dataset.s=at[a.hash.slice(1)]);
+const d=$('#more');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const w=work[b.dataset.open];
+ d.innerHTML=`<button class="x" type="button">Close</button><p class="cat">${esc(w.category)}</p><h2 id="mt">${esc(w.name)}</h2><p class="about">${esc(w.about)}</p>${w.media.length?`<div class="shots"><h3>Screens</h3><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button></div><div class="media" tabindex="0" role="group" aria-label="Screenshots and videos">${w.media.map(m=>{const z=m.size?` style="aspect-ratio:${+m.size[0]}/${+m.size[1]}"`:'';return m.type==='video'?`<video src="${esc(m.src)}"${z} aria-label="${esc(m.alt)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(m.src)}"${z} alt="${esc(m.alt)}">`}).join('')}</div>`:''}<div class="pts"><h3>${esc(w.pointsTitle||'What I built')}</h3>${li(w.points)}</div>${w.tech.length?`<div class="tech"><h3>Technology</h3><p>${w.tech.map(esc).join(', ')}</p></div>`:''}`;
+ d.classList.toggle('wide',w.media.length>0);d.showModal();d.scrollTop=0;
+ const strip=d.querySelector('.media');if(strip){const [bk,nx]=d.querySelectorAll('[data-go]'),upd=()=>{bk.disabled=strip.scrollLeft<4;nx.disabled=strip.scrollLeft>strip.scrollWidth-strip.clientWidth-4};strip.scrollLeft=0;upd();strip.addEventListener('scroll',upd,{passive:true});
+ const go=k=>strip.scrollBy({left:k*strip.clientWidth*.72,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});bk.onclick=()=>go(-1);nx.onclick=()=>go(1)}});
+d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.x'))d.close()});
+d.addEventListener('close',()=>d.innerHTML='');
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const T=window.THREE,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),m=(x,a,b)=>cl((x-a)/(b-a)),io=x=>x*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const hash=(x,y)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)};
+const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=io(x-i),v=io(y-j);return mix(mix(hash(i,j),hash(i+1,j),u),mix(hash(i,j+1),hash(i+1,j+1),u),v)};
+const ridge=(x,y)=>{let a=.55,f=1,s=0;for(let i=0;i<6;i++){s+=a*Math.pow(1-Math.abs(2*noise(x*f+i*17,y*f-i*9)-1),2);a*=.48;f*=2.07}return s};
 
-  const skillGroups = [
-    {
-      label: "Core iOS",
-      color: "#007AFF",
-      grad: "linear-gradient(135deg,#007AFF,#5856D6)",
-      skills: ["Swift","UIKit","SwiftUI","Xcode","iOS","AVFoundation","Memory Management","Multithreading"]
-    },
-    {
-      label: "AR & Computer Vision",
-      color: "#5856D6",
-      grad: "linear-gradient(135deg,#5856D6,#FF2D55)",
-      skills: ["ARKit","SceneKit","RealityKit","Vision","CoreML","OCR","Image Processing","MLKit"]
-    },
-    {
-      label: "Architecture & Patterns",
-      color: "#32ADE6",
-      grad: "linear-gradient(135deg,#32ADE6,#007AFF)",
-      skills: ["MVVM","Clean Architecture","Coordinator","Factory","REST APIs","URLSession","JSON","Alamofire"]
-    },
-    {
-      label: "Cloud & Auth",
-      color: "#FF9500",
-      grad: "linear-gradient(135deg,#FF9500,#FF3B30)",
-      skills: ["AWS Amplify","Firebase","SSO","OAuth","Stripe","CameraKit"]
-    },
-    {
-      label: "Tools & Cross-Platform",
-      color: "#34C759",
-      grad: "linear-gradient(135deg,#34C759,#32ADE6)",
-      skills: ["Git","App Store Submission","React Native","JavaScript","VSCode","UI/UX"]
-    }
-  ];
+let ren;
+try{ren=new T.WebGLRenderer({canvas:$('#gl'),antialias:true,powerPreference:'high-performance'})}catch(e){root.classList.add('flat')}
+if(ren){
+ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.1,400);
+const C=h=>new T.Color(h),DAY=C('#b9bfcc'),NIGHT=C('#141b2b'),DEEP=C('#38568f');
+scene.fog=new T.FogExp2(DAY.clone(),.012);
+const dome=new T.Mesh(new T.SphereGeometry(300,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{a:{value:DAY.clone()},b:{value:C('#6f7b96')},sun:{value:1},haze:{value:0}},vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 a,b;uniform float sun,haze;varying vec3 v;void main(){vec3 c=mix(a,b,smoothstep(.02,.65,v.y));float d=max(dot(v,normalize(vec3(.42,.16,-.9))),0.);c+=vec3(1.,.72,.5)*(pow(d,9.)*.28+pow(d,120.)*.5)*sun;gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,c,haze);\n#include <colorspace_fragment>\n}'}));
+scene.add(dome);
 
-  const projects = [
-    {
-      icon:"📦", grad:"linear-gradient(135deg,#007AFF,#5856D6)", cat:"Enterprise Logistics",
-      name:"PackageX Receive",
-      desc:"Enterprise logistics platform for mailrooms, package rooms, and pick-up/drop-off sites.",
-      tags:["Swift","SwiftUI","UIKit","Vision","AVFoundation","AWS"],
-      bullets:[
-        "End-to-end iOS application powering mailrooms and package rooms globally.",
-        "OCR-based package scanning with on-device processing for fast label recognition.",
-        "Custom workflows for ingestion, tracking, retrieval, and self-service pickup.",
-        "Secure auth via AWS Cognito, Magic Link, OAuth, and SSO.",
-        "10K–12K package scans processed daily across 40+ countries."
-      ]
-    },
-    {
-      icon:"🏢", grad:"linear-gradient(135deg,#32ADE6,#007AFF)", cat:"Enterprise Logistics",
-      name:"Mailroom by PackageX",
-      desc:"OCR-based enterprise platform for managing inbound and outbound packages.",
-      tags:["Swift","SwiftUI","UIKit","Vision","AVFoundation"],
-      bullets:[
-        "Automated label scanning via Vision and OCR from a single photo capture.",
-        "Package-recognition workflows with real-time backend synchronization.",
-        "Real-time notifications and proof-of-pickup system."
-      ]
-    },
-    {
-      icon:"🤖", grad:"linear-gradient(135deg,#5E5CE6,#32ADE6)", cat:"AI & Machine Learning",
-      name:"PackageX Sight",
-      desc:"AI-powered analytics system for logistics site monitoring.",
-      tags:["Swift","UIKit","MLKit","Vision","CoreML"],
-      bullets:[
-        "Computer vision features for real-time site analytics.",
-        "On-device ML inference for intelligent camera workflows."
-      ]
-    },
-    {
-      icon:"🎁", grad:"linear-gradient(135deg,#FF2D55,#FF9500)", cat:"Fintech & AR",
-      name:"Salud",
-      desc:"Interactive digital gifting platform combining AR experiences with peer-to-peer payments.",
-      tags:["Swift","SwiftUI","Snapchat CameraKit","Stripe","Apto Payments"],
-      bullets:[
-        "Snapchat CameraKit integration for custom AR filters on gifted media.",
-        "Secure peer-to-peer payments with Stripe and Apple Pay.",
-        "Recipient flow to claim and convert gifted amounts to digital balance."
-      ]
-    },
-    {
-      icon:"🛍️", grad:"linear-gradient(135deg,#FF9500,#FF3B30)", cat:"Retail",
-      name:"Shop & Drop (Dubai Mall)",
-      desc:"Customer facilitation solution for Emaar's The Dubai Mall.",
-      tags:["Swift","UIKit","REST APIs"],
-      bullets:[
-        "Customer and Runner apps delivered in just 4 weeks.",
-        "Fully integrated into the Dubai Mall mobile ecosystem."
-      ]
-    },
-    {
-      icon:"💎", grad:"linear-gradient(135deg,#5856D6,#007AFF)", cat:"Crypto & Messaging",
-      name:"Tyslin Messenger & Crypto Wallet",
-      desc:"Cryptocurrency wallet for tokens and coins with messaging.",
-      tags:["Swift","UIKit","Crypto APIs"],
-      bullets:[
-        "Integrated cryptocurrency APIs and wallet management systems.",
-        "Multi-coin wallet with secure transaction handling."
-      ]
-    },
-    {
-      icon:"🪙", grad:"linear-gradient(135deg,#FF9500,#5856D6)", cat:"AR & Crypto",
-      name:"Coin Hunter",
-      desc:"AR-based cryptocurrency hunting experience using spatial tracking.",
-      tags:["Swift","ARKit","SceneKit","REST APIs"],
-      bullets:[
-        "Immersive AR crypto hunting experience using ARKit.",
-        "Spatial tracking for real-world virtual coin placement."
-      ]
-    },
-    {
-      icon:"🔮", grad:"linear-gradient(135deg,#34C759,#5856D6)", cat:"Enterprise AR",
-      name:"AR based POCs",
-      desc:"Enterprise AR solutions for Home Depot, Staples, IKEA-style furniture, Hanna Andersson & more.",
-      tags:["Swift","ARKit","SceneKit","RealityKit","MLKit"],
-      bullets:[
-        "Home Depot: AR flooring and curtain preview in real environments.",
-        "Staples: AR measurement POC for accurate room dimensions.",
-        "Hanna Andersson: Real-time AR try-on experience for apparel.",
-        "Furniture AR: IKEA-style product placement using ARKit.",
-        "Retail Scanner: Image recognition + AR overlay for product details."
-      ]
-    }
-  ];
+const eS=new T.Scene();eS.background=C('#8f9ab0');
+[[8,3,'#ffffff',0,7,0,7],[3,9,'#ffd9c0',9,1,-3,5],[3,9,'#dfeaff',-9,2,2,4],[9,2,'#ffffff',0,-1,9,2.5]].forEach(q=>{const b=new T.Mesh(new T.PlaneGeometry(q[0],q[1]),new T.MeshBasicMaterial({color:C(q[2]).multiplyScalar(q[6]),side:T.DoubleSide}));b.position.set(q[3],q[4],q[5]);b.lookAt(0,0,0);eS.add(b)});
+const pm=new T.PMREMGenerator(ren);scene.environment=pm.fromScene(eS,.03).texture;
 
-  const experience = [
-    {
-      icon:"🏛️", grad:"linear-gradient(135deg,#007AFF,#5856D6)",
-      company:"Systems Limited", role:"Senior iOS Engineer",
-      period:"2026 – Present", current:true,
-      bullets:[
-        "Joined as Senior iOS Engineer, contributing to enterprise-grade mobile solutions.",
-      ]
-    },
-    {
-      icon:"📦", grad:"linear-gradient(135deg,#32ADE6,#007AFF)",
-      company:"PackageX Inc", role:"Senior Software Developer · Remote",
-      period:"2022 – 2025", current:false,
-      bullets:[
-        "Architected scalable iOS apps using Swift, UIKit, and MVVM for logistics automation in 40+ countries.",
-        "Built real-time OCR pipeline using Vision and CoreML achieving up to 97% label recognition accuracy.",
-        "Designed camera workflows supporting 10K–15K+ package scans daily.",
-        "Optimized frame processing for improved low-light scanning reliability.",
-        "Maintained ~0.1% crash rate across production applications.",
-        "Applications reached 20K+ downloads."
-      ]
-    },
-    {
-      icon:"🔮", grad:"linear-gradient(135deg,#5856D6,#FF2D55)",
-      company:"VisionX Technologies", role:"iOS / AR Developer",
-      period:"2020 – 2022", current:false,
-      bullets:[
-        "Developed AR-enabled iOS applications using ARKit, SceneKit, and RealityKit.",
-        "Implemented real-time computer vision and object detection systems.",
-        "Optimized AR rendering pipelines reducing scene latency by ~30%.",
-        "Built white-label mobile framework for 8+ enterprise clients including Staples and McDonald's."
-      ]
-    },
-    {
-      icon:"📱", grad:"linear-gradient(135deg,#34C759,#32ADE6)",
-      company:"Reactive Space Pvt Ltd", role:"Junior iOS Developer",
-      period:"2019", current:false,
-      bullets:[
-        "Developed and maintained native iOS applications using UIKit and Swift.",
-        "Built reusable UI components and core features.",
-        "Contributed to AR-based mobile applications and improved performance stability."
-      ]
-    }
-  ];
+const hemi=new T.HemisphereLight('#dfe8ff','#8c93a6',.7),sun=new T.DirectionalLight('#ffe2cc',2.4);
+sun.position.set(22,20,-26);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:90});sun.shadow.bias=-.0006;
+const key=new T.DirectionalLight('#e8efff',1.1);key.position.set(-8,7,14);
+scene.add(hemi,sun,key);
 
-  // ─── RENDER SKILLS ───────────────────────────────────────
-  const skillsContainer = document.getElementById('skills-container');
-  skillGroups.forEach(group => {
-    const el = document.createElement('div');
-    el.className = 'skill-group';
-    el.innerHTML = `
-      <div class="skill-group-header">${group.label}</div>
-      <div class="skill-chips">
-        ${group.skills.map(s => `
-          <span class="skill-chip" style="background:${group.grad}">${s}</span>
-        `).join('')}
-      </div>
-    `;
-    skillsContainer.appendChild(el);
-  });
+const round=(w,h,d,r,n)=>{const g=new T.BoxGeometry(w,h,d,n,n,n),p=g.attributes.position,N=g.attributes.normal,v=new T.Vector3(),q=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);q.set(cl(v.x,-w/2+r,w/2-r),cl(v.y,-h/2+r,h/2-r),cl(v.z,-d/2+r,d/2-r));v.sub(q).normalize();N.setXYZ(i,v.x,v.y,v.z);v.multiplyScalar(r).add(q);p.setXYZ(i,v.x,v.y,v.z)}return g};
 
-  // ─── RENDER PROJECTS ─────────────────────────────────────
-  const projContainer = document.getElementById('projects-container');
-  projects.forEach(p => {
-    const el = document.createElement('div');
-    el.className = 'project-card';
-    el.innerHTML = `
-      <div class="project-banner" style="background:${p.grad}"></div>
-      <div class="project-body">
-        <div class="project-top">
-          <div class="project-icon-wrap" style="background:${p.grad}">${p.icon}</div>
-          <div class="project-meta">
-            <div class="project-name">${p.name}</div>
-            <div class="project-cat">${p.cat}</div>
-          </div>
-        </div>
-        <p class="project-desc">${p.desc}</p>
-        <div class="project-tags">${p.tags.map(t=>`<span class="project-tag">${t}</span>`).join('')}</div>
-        <ul class="project-bullets">${p.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
-      </div>
-    `;
-    projContainer.appendChild(el);
-  });
+const S=256,ht=new Float32Array(S*S),dat=new Uint8Array(S*S*4);
+const per=(x,y,f)=>{const u=x/S*f,v=y/S*f,i=Math.floor(u),j=Math.floor(v),a=io(u-i),b=io(v-j),h=(p,q)=>hash((p%f)+f*3,(q%f)+f*7);return mix(mix(h(i,j),h(i+1,j),a),mix(h(i,j+1),h(i+1,j+1),a),b)};
+for(let y=0;y<S;y++)for(let x=0;x<S;x++)ht[y*S+x]=per(x,y,5)*1.2+per(x,y,13)*.55+Math.pow(1-Math.abs(2*per(x,y,7)-1),9)*1.3+per(x,y,48)*.13;
+for(let y=0;y<S;y++)for(let x=0;x<S;x++){const h=(a,b)=>ht[((b+S)%S)*S+(a+S)%S],dx=(h(x-1,y)-h(x+1,y))*4,dy=(h(x,y-1)-h(x,y+1))*4,l=Math.hypot(dx,dy,1),k=(y*S+x)*4;dat[k]=(dx/l*.5+.5)*255;dat[k+1]=(dy/l*.5+.5)*255;dat[k+2]=(1/l*.5+.5)*255;dat[k+3]=255}
+const frost=new T.DataTexture(dat,S,S);frost.wrapS=frost.wrapT=T.RepeatWrapping;frost.magFilter=T.LinearFilter;frost.minFilter=T.LinearMipmapLinearFilter;frost.generateMipmaps=true;frost.needsUpdate=true;
 
-  // ─── RENDER EXPERIENCE ───────────────────────────────────
-  const expContainer = document.getElementById('exp-container');
-  experience.forEach(e => {
-    const el = document.createElement('div');
-    el.className = 'exp-card';
-    el.innerHTML = `
-      <div class="exp-header">
-        <div class="exp-logo" style="background:${e.grad}">${e.icon}</div>
-        <div class="exp-info">
-          <div class="exp-company">${e.company}</div>
-          <div class="exp-role">${e.role}</div>
-        </div>
-        <div class="exp-badge ${e.current ? 'current' : 'past'}">${e.period}</div>
-      </div>
-      <div class="exp-divider"></div>
-      <ul class="exp-bullets">
-        ${e.bullets.map((b,i)=>`
-          <li>
-            <div class="exp-bullet-icon">${String(i+1).padStart(2,'0')}</div>
-            <span>${b}</span>
-          </li>
-        `).join('')}
-      </ul>
-    `;
-    expContainer.appendChild(el);
-  });
+const hero=new T.Group();scene.add(hero);
+const G=new T.PlaneGeometry(260,260,230,230);G.rotateX(-Math.PI/2);
+{const p=G.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i)-45;p.setZ(i,z);const d=Math.hypot(x,Math.min(z,0)*.85),k=io(m(d,13,85));p.setY(i,k*ridge(x*.021+3,z*.021+8)*46+noise(x*.3,z*.3)*.5+noise(x*1.3,z*1.3)*.12-.4)}
+G.computeVertexNormals();const n=G.attributes.normal,c=new Float32Array(p.count*3),sn=C('#eef2f8'),rk=C('#4d566b'),t=new T.Color();for(let i=0;i<p.count;i++){const k=io(m(n.getY(i)+noise(p.getX(i)*.5,p.getZ(i)*.5)*.16,.72,.9));t.copy(rk).lerp(sn,k).toArray(c,i*3)}G.setAttribute('color',new T.BufferAttribute(c,3))}
+const land=new T.Mesh(G,new T.MeshStandardMaterial({vertexColors:true,roughness:.95,envMapIntensity:.35}));land.receiveShadow=true;hero.add(land);
 
-  // ─── RENDER CONTACT ──────────────────────────────────────
-  const contactData = [
-    { icon:"✉️", grad:"linear-gradient(135deg,#007AFF,#5856D6)", label:"Email", value:"rjayhamza@gmail.com", href:"mailto:rjayhamza@gmail.com", modal:false },
-    { icon:"💼", grad:"linear-gradient(135deg,#5856D6,#FF2D55)", label:"LinkedIn", value:"linkedin.com/in/imhamzah", href:"https://www.linkedin.com/in/imhamzah", modal:false },
-    { icon:"📱", grad:"linear-gradient(135deg,#34C759,#32ADE6)", label:"Phone", value:"+92 310 538 1076", href:null, modal:true }
-  ];
-  const contactContainer = document.getElementById('contact-container');
-  contactData.forEach(c => {
-    let el;
-    if (c.modal) {
-      el = document.createElement('button');
-      el.className = 'contact-card';
-      el.onclick = openModal;
-    } else {
-      el = document.createElement('a');
-      el.className = 'contact-card';
-      el.href = c.href;
-      if (c.href.startsWith('http')) el.target = '_blank';
-    }
-    el.innerHTML = `
-      <div class="contact-icon-wrap" style="background:${c.grad}">${c.icon}</div>
-      <div>
-        <div class="contact-label">${c.label}</div>
-        <div class="contact-value">${c.value}</div>
-      </div>
-      <div class="contact-chevron">›</div>
-    `;
-    contactContainer.appendChild(el);
-  });
+const mono=new T.Group();mono.rotation.y=-.3;mono.rotation.z=.035;hero.add(mono);
+const nx=12,ny=22,B=.5,glyph=['.AA..H..H.','A..A.H..H.','A..A.H..H.','AAAA.HHHH.','A..A.H..H.','A..A.H..H.','A..A.H..H.'];
+const cells=[],lit=[];
+for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const edge=x===0||x===nx-1||y===0||y===ny-1,cor=(x===0||x===nx-1)&&(y===0||y===ny-1);if(cor)continue;
+ const c=[(x-(nx-1)/2)*B,(y+.2)*B,0];cells.push([c[0],c[1],-.5]);if(edge)cells.push([c[0],c[1],0]);else lit.push([c[0],c[1],-.02,x-1,ny-2-y])}
+const bg=round(.475,.475,.475,.05,3);
+const iceB=new T.MeshPhysicalMaterial({color:'#a9c6ea',roughness:.16,normalMap:frost,normalScale:new T.Vector2(.5,.5),clearcoat:.6,clearcoatRoughness:.25,envMapIntensity:1.1});
+const body=new T.InstancedMesh(bg,iceB,cells.length),scr=new T.InstancedMesh(bg,new T.MeshStandardMaterial({color:'#fff',emissive:'#ffffff',emissiveIntensity:0,roughness:.18,normalMap:frost,normalScale:new T.Vector2(.35,.35)}),lit.length);
+scr.material.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','totalEmissiveRadiance=vColor.rgb*vColor.rgb*2.6;')};
+[body,scr].forEach(b=>{b.castShadow=b.receiveShadow=true;b.frustumCulled=false;b.instanceMatrix.setUsage(T.DynamicDrawUsage);mono.add(b)});
+lit.forEach((_,i)=>scr.setColorAt(i,C('#111')));
+const glow=new T.PointLight('#ff6a35',20,18,1.8);glow.position.set(0,5,3);mono.add(glow);
+const fly=n=>Array.from({length:n},()=>[(rnd()-.5)*2,rnd()*1.5-.35,(rnd()-.35)*2,rnd()*6,rnd()*6,rnd()]);
+const f1=fly(cells.length),f2=fly(lit.length),O=new T.Object3D();
+const place=(mesh,list,f,k)=>{list.forEach((c,i)=>{const q=f[i],e=io(cl(k*1.35-q[5]*.35)),r=e*(5+q[5]*9);O.position.set(c[0]*(1+e*1.4)+q[0]*r,c[1]+(c[1]-5)*e*.8+q[1]*r,c[2]+q[2]*r+e*2);O.rotation.set(q[3]*e,q[4]*e,q[3]*e*.6);O.updateMatrix();mesh.setMatrixAt(i,O.matrix)});mesh.instanceMatrix.needsUpdate=true};
+place(body,cells,f1,0);place(scr,lit,f2,0);
+let lastK=0;const hot=C('#ff5a1f'),dim=C('#0d1a33'),wht=C('#ffffff'),tc=new T.Color();
+const screenTick=t=>{const row=still?30:(t*.0085)%34;lit.forEach((c,i)=>{const gx=c[3],gy=c[4]-6,on=gy>=0&&gy<7&&glyph[gy][gx]!=='.'&&glyph[gy][gx]!==undefined,d=Math.abs(c[4]-row);tc.copy(on?wht:dim).lerp(hot,on?0:Math.max(0,1-d*.4));scr.setColorAt(i,tc)});scr.instanceColor.needsUpdate=true};
 
-  // ─── MODAL ───────────────────────────────────────────────
-  function openModal() {
-    document.getElementById('phone-modal').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeModal(e) {
-    if (e && e.target !== document.getElementById('phone-modal') && e.type !== 'click') return;
-    document.getElementById('phone-modal').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.getElementById('phone-modal').classList.remove('open'); document.body.style.overflow=''; }});
+const SN=1100,sg=new T.BufferGeometry(),sp=new Float32Array(SN*3);for(let i=0;i<SN;i++){sp[i*3]=(rnd()-.5)*44;sp[i*3+1]=rnd()*22-6;sp[i*3+2]=(rnd()-.5)*44}
+sg.setAttribute('position',new T.BufferAttribute(sp,3));
+const cc=document.createElement('canvas');cc.width=cc.height=32;const x2=cc.getContext('2d'),gr=x2.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'#fff');gr.addColorStop(.45,'#fff');gr.addColorStop(1,'#fff0');x2.fillStyle=gr;x2.fillRect(0,0,32,32);const dot=new T.CanvasTexture(cc);
+const snow=new T.Points(sg,new T.PointsMaterial({size:.11,map:dot,transparent:true,depthWrite:false,opacity:.85}));snow.frustumCulled=false;scene.add(snow);
 
-  // ─── SCROLL ANIMATIONS ───────────────────────────────────
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }});
-  }, { threshold: 0.06 });
-  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+const M=(c,r=.5,mt=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:mt});
+const or=M('#ff5a1f'),or2=M('#d9430f'),wh=M('#ffffff',.6),dk=M('#1b2030',.45),gd=M('#ffb52e',.25,.75),sk=M('#58b7ff',.3),kr=M('#d99a57',.8);
+const add=(g,geo,mat,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);g.add(o);return o};
+const bx=(w,h,d,r=.05)=>round(w,h,d,r,4),cy=(r,h,r2=r,s=40)=>new T.CylinderGeometry(r2,r,h,s);
+const objects={
+ parcel:g=>{add(g,bx(1.5,1.2,1.5),kr);add(g,bx(1.53,1.23,.28,.02),wh);add(g,bx(.62,.42,.03,.01),wh,.34,-.12,.765);for(let i=0;i<7;i++)add(g,bx([.03,.05,.02,.06][i%4],.26,.02,.005),dk,.12+i*.075,-.12,.785)},
+ envelope:g=>{add(g,bx(1.9,1.25,.1),wh);const s=new T.Shape();s.moveTo(-.93,.6);s.lineTo(.93,.6);s.lineTo(0,-.18);s.closePath();add(g,new T.ExtrudeGeometry(s,{depth:.05,bevelSize:.02,bevelThickness:.02}),or,0,0,.05);add(g,cy(.15,.07),dk,0,-.12,.14,Math.PI/2)},
+ camera:g=>{add(g,new T.SphereGeometry(.85,48,32),wh);add(g,cy(.6,.2),dk,0,0,.74,Math.PI/2);add(g,cy(.42,.1),or,0,0,.84,Math.PI/2);add(g,cy(.2,.1),dk,0,0,.88,Math.PI/2);add(g,new T.SphereGeometry(.07,16,12),wh,.14,.14,.93);add(g,cy(.5,.16,.35),dk,0,-.95,0)},
+ gift:g=>{add(g,bx(1.35,1.05,1.35),or,0,-.2);add(g,bx(1.5,.32,1.5),or2,0,.42);add(g,bx(.26,1.2,1.54,.02),wh,0,-.09);add(g,bx(1.54,1.2,.26,.02),wh,0,-.09);[-1,1].forEach(k=>add(g,new T.TorusGeometry(.26,.075,16,40),wh,k*.27,.78,0,0,.3*k,k*.5))},
+ bag:g=>{add(g,bx(1.35,1.5,.65),or,0,-.2);[-1,1].forEach(k=>add(g,new T.TorusGeometry(.32,.045,14,40,Math.PI),dk,0,.55,k*.22));add(g,cy(.3,.05),wh,0,-.2,.33,Math.PI/2)},
+ gem:g=>{const d=new T.CylinderGeometry(.95,.55,.4,8,1);d.scale(1,1,1);const bl=new T.MeshPhysicalMaterial({color:'#58b7ff',roughness:.08,flatShading:true,clearcoat:1});add(g,new T.CylinderGeometry(.6,.95,.36,8),bl,0,.45);add(g,new T.ConeGeometry(.95,1.2,8),bl,0,-.33,0,Math.PI);add(g,bx(1.1,.7,.16,.07),wh,.75,.85,.5);[-.25,0,.25].forEach(x=>add(g,new T.SphereGeometry(.07,16,12),or,.75+x,.85,.6))},
+ coin:g=>{add(g,cy(.95,.2,.95,64),gd,0,0,0,Math.PI/2);add(g,new T.TorusGeometry(.92,.07,16,64),gd,0,0,0);const s=new T.Shape();for(let i=0;i<10;i++){const r=i%2?.22:.52,a=i*Math.PI/5+Math.PI/2;s[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}s.closePath();add(g,new T.ExtrudeGeometry(s,{depth:.3,bevelSize:.02,bevelThickness:.02}),or,0,0,-.15)},
+ sofa:g=>{add(g,bx(1.9,.4,.85,.12),or,0,-.3);add(g,bx(1.9,.8,.3,.12),or2,0,.05,-.35);[-1,1].forEach(k=>{add(g,bx(.28,.62,.9,.12),or2,k*.95,-.2);add(g,cy(.045,.24),dk,k*.8,-.6,.25)});add(g,cy(1.15,.03,1.15,48),wh,0,-.73);add(g,bx(.5,.36,.16,.07),wh,-.5,.05,-.08,-.25)},
+ phone:g=>{add(g,bx(1.02,2.05,.16,.07),dk);add(g,bx(.92,1.92,.03,.01),or,0,0,.08);add(g,bx(.3,.09,.03,.01),dk,0,.84,.095);[.35,.02,-.31].forEach((y,i)=>add(g,bx([.66,.5,.58][i],.17,.03,.01),wh,0,y,.1))}};
+const gal=new T.Group();scene.add(gal);
+const ice=new T.MeshPhysicalMaterial({color:'#ffffff',transmission:1,thickness:.9,ior:1.18,roughness:.1,normalMap:frost,normalScale:new T.Vector2(.2,.2),attenuationColor:C('#cfe4ff'),attenuationDistance:9,envMapIntensity:1.35,clearcoat:1,clearcoatRoughness:.12});
+const cg=round(3.1,3.1,3.1,.2,14);{const u=cg.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*.9,u.getY(i)*.9)}
+const WN=CONTENT.work.length,{E,X,Y,Z,L}=TL,K=CONTENT.stats.length;
+const rr=(w,h,q)=>{const x=w/2,y=h/2,o=new T.Shape();o.moveTo(-x+q,-y);o.lineTo(x-q,-y);o.absarc(x-q,-y+q,q,-Math.PI/2,0);o.lineTo(x,y-q);o.absarc(x-q,y-q,q,0,Math.PI/2);o.lineTo(-x+q,y);o.absarc(-x+q,y-q,q,Math.PI/2,Math.PI);o.lineTo(-x,-y+q);o.absarc(-x+q,-y+q,q,Math.PI,Math.PI*1.5);return o};
+const bodyG=new T.ExtrudeGeometry(rr(1.05,2.21,.155),{depth:.06,bevelSize:.028,bevelThickness:.028,bevelSegments:6,curveSegments:20});bodyG.translate(0,0,-.09);
+const glassG=new T.ShapeGeometry(rr(1,2.16,.135),20);{const u=glassG.attributes.uv,p=glassG.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,p.getX(i)+.5,p.getY(i)/2.16+.5)}
+const shell={light:new T.MeshPhysicalMaterial({color:'#eef2f9',roughness:.28,metalness:.15,clearcoat:1,clearcoatRoughness:.15}),dark:new T.MeshPhysicalMaterial({color:'#12151d',roughness:.3,metalness:.5,clearcoat:1,clearcoatRoughness:.15})};
+const TL2=new T.TextureLoader();
+const thaw=c=>{if(c.asked||!c.src)return;c.asked=true;Promise.all(c.src.map(u=>TL2.loadAsync(u))).then(tx=>{
+ tx.forEach(x=>{x.colorSpace=T.SRGBColorSpace;x.anisotropy=8;ren.initTexture(x)});
+ c.ph=new T.Group();c.phones=[0,1,2].slice(0,tx.length).map(j=>{const g=new T.Group(),un={mapB:{value:tx[0]},k:{value:0}},mt=new T.MeshBasicMaterial({map:tx[0],toneMapped:false});
+  mt.onBeforeCompile=q=>{Object.assign(q.uniforms,un);q.fragmentShader='uniform sampler2D mapB;uniform float k;\n'+q.fragmentShader.replace('#include <map_fragment>','float sx=vMapUv.x+k;vec4 sA=texture2D(map,vec2(min(sx,1.),vMapUv.y)),sB=texture2D(mapB,vec2(max(sx-1.,0.),vMapUv.y));diffuseColor*=sx<1.?sA:sB;')};
+  g.add(new T.Mesh(bodyG,shell[c.frame]||shell.dark),new T.Mesh(glassG,mt));add(g,bx(.03,.2,.05,.012),shell[c.frame]||shell.dark,.56,.42,-.05);c.ph.add(g);return{g,un,mt}});
+ c.tx=tx;c.ph.visible=false;gal.add(c.ph);c.it.visible=false;if(still)render(goal(),0)}).catch(()=>{c.it.visible=true;if(still)render(goal(),0)})};
+const pose=(c,p,tm,sd)=>{const n=c.tx.length,sp=Math.min(1.38,W/H*(wide?.78:2.35));
+ c.ph.visible=true;c.ph.position.copy(c.g.position);if(wide)c.ph.position.x-=sd*Math.max(0,1.7-W/H)*1.3*p;else c.ph.position.y-=.36*p;c.ph.scale.copy(c.g.scale);
+ c.ph.rotation.set(c.g.rotation.x*(1-p)-pt[1]*.12*p,c.g.rotation.y*(1-p)+(pt[0]*.35-.1*sd)*p,c.g.rotation.z*(1-p));
+ c.phones.forEach((f,j)=>{const x=[0,-1,1][j],q=io(cl(p*1.25-(j?.25:0)));
+  f.g.position.set(x*sp*q,Math.sin(tm*.0011+j*1.9)*.05*q-(j?.12*q:0),mix(-.22*j,j?1.95:2.5,q));f.g.rotation.set(0,-x*.42*q,-x*.03*q);f.g.scale.setScalar(mix(1.02,j?(wide?1.22:1.08):1.42,q));
+  const T0=3600,z=still?0:tm-j*130,i=Math.max(0,Math.floor(z/T0)),o=[0,n-1,1][j];f.mt.map=c.tx[(i+o)%n];f.un.mapB.value=c.tx[(i+o+1)%n];f.un.k.value=still?0:io(m(z-i*T0,2900,T0))});
+ c.g.scale.multiplyScalar(mix(1,wide?1.62:1.25,p));c.g.position.z-=(wide?2.3:.9)*p;c.g.position.x-=(wide?.12*sd:0)*p};
+const cubes=CONTENT.work.map(w=>{const g=new T.Group(),it=new T.Group();objects[w.object](it);it.scale.setScalar(1.02);g.add(it,new T.Mesh(cg,ice));g.visible=false;gal.add(g);it.visible=!w.screens;return{g,it,src:w.screens,frame:w.frame}});
+const SH=46,shard=new T.InstancedMesh(bg,iceB,SH),sd=Array.from({length:SH},()=>{const a=rnd()*6.28,r=4.5+rnd()*7;const y=Math.sin(a)*r;return[Math.cos(a)*r*1.4,Math.sign(y)*Math.max(Math.abs(y),3.4),rnd()*46,rnd()*6,rnd()*6,.5+rnd()*2.6]});shard.frustumCulled=false;gal.add(shard);
 
-  // ─── NAVBAR: switch light when past hero ─────────────────
-  const navEl = document.getElementById('navbar');
-  const heroEl = document.getElementById('hero');
-  const navObs = new IntersectionObserver(([entry]) => {
-    navEl.classList.toggle('dark-nav', entry.isIntersecting);
-  }, { threshold: 0.1 });
-  navObs.observe(heroEl);
+const PN=11000,pg=new T.BufferGeometry(),pp=new Float32Array(PN*3),pc=new Float32Array(PN*3),jit=new Float32Array(PN*3);
+for(let i=0;i<PN;i++){const w=rnd()<.14;(w?C('#ff7a45'):C('#dfeaff')).toArray(pc,i*3);for(let k=0;k<3;k++)jit[i*3+k]=rnd()*2-1}
+pg.setAttribute('position',new T.BufferAttribute(pp,3));pg.setAttribute('color',new T.BufferAttribute(pc,3));
+const pts=new T.Points(pg,new T.PointsMaterial({size:.095,map:dot,vertexColors:true,toneMapped:false,fog:false,transparent:true,depthWrite:false}));pts.frustumCulled=false;pts.visible=false;scene.add(pts);
+let shapes=[],W=0,H=0,wide=true;
+const textShape=(s,w,y,h)=>{const c=document.createElement('canvas');c.width=1100;c.height=420;const x=c.getContext('2d',{willReadFrequently:true});x.font='700 300px "Instrument Sans",Arial,sans-serif';const k=Math.min(1,1040/x.measureText(s).width);x.font=`700 ${300*k}px "Instrument Sans",Arial,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(s,550,210);const tw=x.measureText(s).width,d=x.getImageData(0,0,1100,420).data,q=[];for(let j=0;j<420;j+=2)for(let i=0;i<1100;i+=2)if(d[(j*1100+i)*4+3]>128)q.push([i-550,210-j]);const sc=Math.min(w/tw,h/(230*k)),o=new Float32Array(PN*3);for(let i=0;i<PN;i++){const a=q[Math.floor(rnd()*q.length)];o[i*3]=(a[0]+rnd()*2)*sc;o[i*3+1]=(a[1]+rnd()*2)*sc+y;o[i*3+2]=jit[i*3+2]*.16}return o};
+const build=()=>{const vh=2*12*Math.tan(19*Math.PI/180),vw=vh*cam.aspect,w=Math.min(vw*.86,12.5);
+ const cloud=new Float32Array(PN*3),wave=new Float32Array(PN*3);for(let i=0;i<PN;i++){cloud[i*3]=jit[i*3]*15;cloud[i*3+1]=jit[i*3+1]*9;cloud[i*3+2]=jit[i*3+2]*10-3;const X=jit[i*3]*17,Z=jit[i*3+2]*13-7;wave[i*3]=X;wave[i*3+1]=(W>760?-3.6:-5.3)+ridge(X*.11+2,Z*.11)*3.1*m(-Z,-6,14);wave[i*3+2]=Z}
+ const big=W>760;orb=[big?4.7*Math.min(1,cam.aspect/1.7):0,big?0:2.75,big?2.9:1.15];
+ shapes=[cloud,...CONTENT.stats.map(q=>textShape(q.value,w,.7,3.6)),wave,new Float32Array(PN*3),textShape("Let's talk",w,1.6,3)]};
+const ball=new Float32Array(PN*3);let orb=[0,0,1];for(let i=0;i<PN;i++){const y=1-2*(i+.5)/PN,q=Math.sqrt(1-y*y),a=i*2.39996,k=.86+.2*noise(q*Math.cos(a)*2.4+9,y*2.4+q*Math.sin(a)*1.7+9);ball[i*3]=q*Math.cos(a)*k;ball[i*3+1]=y*k;ball[i*3+2]=q*Math.sin(a)*k}
+const spin=a=>{const o=shapes[K+2],c=Math.cos(a),n=Math.sin(a),[x,y,q]=orb;for(let i=0;i<PN*3;i+=3){o[i]=x+q*(ball[i]*c-ball[i+2]*n);o[i+1]=y+q*ball[i+1];o[i+2]=q*(ball[i]*n+ball[i+2]*c)}};
+
+const size=()=>{W=$('#stage').clientWidth;H=$('#stage').clientHeight;wide=W>760;ren.setPixelRatio(Math.min(devicePixelRatio||1,wide?1.5:1.25));ren.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();ice.normalScale.setScalar(wide?.2:.1);build()};
+const unit=()=>($('#track').offsetHeight-H)/L;
+let ptr=[0,0],pt=[0,0];addEventListener('pointermove',e=>ptr=[e.clientX/innerWidth-.5,e.clientY/innerHeight-.5]);
+const panels=$$('.p').map(e=>[e,...e.dataset.r.split(',').map(Number)]),wire=$('#wire'),wp=$('#wire path'),wc=$('#wire circle'),arts=$$('.work');
+const look=new T.Vector3(),v3=new T.Vector3(),fogC=new T.Color();
+let s=null,night=false,pt0=0;
+
+const render=(goal,t)=>{
+ s=s===null||still?goal:Math.abs(goal-s)<.0004?goal:s+(goal-s)*.1;
+ const dt=Math.min(t-pt0,50);pt0=t;const tm=still?0:t;
+ pt=pt.map((q,i)=>q+(ptr[i]-q)*(still?0:.05));
+ const inH=s<2,inG=s>=2&&s<E,inP=s>=E;
+ hero.visible=inH;gal.visible=inG;pts.visible=inP;
+ const nt=io(m(s,E-.35,E+.25)),puff=Math.max(io(m(s,1.45,1.98))*(1-io(m(s,2,2.24))),0);
+ fogC.copy(DAY).lerp(DEEP,io(m(s,1.7,2.4))).lerp(NIGHT,nt);scene.fog.color.copy(fogC);
+ scene.fog.density=inP?.018:inG?mix(.03,.4,puff):mix(.0115,.42,puff);
+ dome.material.uniforms.a.value.copy(fogC);dome.material.uniforms.haze.value=puff;dome.material.uniforms.b.value.set(inG?'#172c57':'#6f7b96').lerp(fogC,Math.max(puff,nt*.7));dome.material.uniforms.sun.value=(1-puff)*(inH?1:.35)*(1-nt);
+ if(inH){
+  const a=io(m(s,0,1.95)),k=m(s,.55,1.95);
+  cam.position.set(mix(wide?-5:-1,0,a)+pt[0]*2.4,mix(2.1,5.4,a)-pt[1]*1.2,mix(wide?22:36,1.5,Math.pow(a,1.5)));
+  look.set(mix(wide?-3.4:0,0,a),mix(wide?5.3:1.1,5.4,a),-2);cam.lookAt(look);
+  if(k!==lastK){place(body,cells,f1,k);place(scr,lit,f2,k);lastK=k}
+  glow.intensity=16*(1-k)+5;screenTick(tm);
+ }else{cam.position.set(pt[0]*1.1,-pt[1]*.8,inG?9.6:12);cam.lookAt(0,0,0)}
+ if(inG){
+  const g=s-2.5;
+  cubes.forEach((c,i)=>{const r=g-i,e=r<0?-io(m(-r,.22,1)):io(m(r,.22,1)),on=Math.abs(r)<1;if(Math.abs(r)<2.2)thaw(c);c.g.visible=on;if(c.ph&&!on)c.ph.visible=false;if(!on)return;const sd=i%2?-1:1;
+   c.g.position.set(wide?sd*Math.min(2.35,W/H*1.45):0,(wide?0:1.35)+(e>0?e*8:e*3)+Math.sin(tm*.0008+i)*.09,e<0?e*42:e*1.5);
+   c.g.scale.setScalar(wide?1:.72);
+   c.g.rotation.set(.22+e*1.2-pt[1]*.5,-.5*sd+r*1.1+pt[0]*.8,e*.6);c.it.rotation.y=Math.sin(tm*.0007+i)*.5+.42*sd;c.it.position.y=Math.sin(tm*.001+i)*.06;if(c.ph)pose(c,1-io(m(Math.abs(r),.2,.46)),tm,sd)});
+  sd.forEach((q,i)=>{let z=(q[2]+g*13)%46;z=z-38;O.position.set(q[0],q[1]+Math.sin(tm*.0004+q[3])*.3,z);O.rotation.set(q[3]+tm*.0001*q[5],q[4]+g*.6,q[3]);O.scale.setScalar(q[5]);O.updateMatrix();shard.setMatrixAt(i,O.matrix)});O.scale.setScalar(1);shard.instanceMatrix.needsUpdate=true;
+ }
+ if(inP&&shapes.length){
+  const trans=[...CONTENT.stats.map((_,i)=>[E+.05+i+(i?.05:0),E+.45+i+(i?.05:0)]),[X,X+.5],[Y-.1,Y+.45],[Z-.1,Z+.45]];
+  let a=0,f=0;for(let i=0;i<trans.length;i++)if(s>trans[i][0]){a=i;f=io(m(s,trans[i][0],trans[i][1]))}
+  if(a>K)spin(tm*.00012+pt[0]);
+  const A=shapes[a],Q=shapes[a+1],b=still?0:Math.sin(f*Math.PI),wv=(a===K?f:a===K+1?1-f:0),w=still?0:.012+b*2.1;
+  for(let i=0;i<PN*3;i+=3){const n=i*.37;pp[i]=mix(A[i],Q[i],f)+Math.sin(tm*.0009+n)*w*jit[i];pp[i+1]=mix(A[i+1],Q[i+1],f)+Math.cos(tm*.0008+n)*w*jit[i+1]+wv*Math.sin(tm*.0007+pp[i]*.6+Q[i+2]*.4)*.16;pp[i+2]=mix(A[i+2],Q[i+2],f)+b*jit[i+2]*2.2}
+  pg.attributes.position.needsUpdate=true;
+  pts.rotation.y=pt[0]*(a>K+0?.12:.35);pts.rotation.x=pt[1]*.2;
+ }
+ if(!still){for(let i=0;i<SN;i++){const k=i*3;sp[k+1]-=dt*.0011*(1+(i%5)*.3);sp[k]+=dt*.0005*(1+(i%3));if(sp[k+1]<-7)sp[k+1]=15;if(sp[k]>22)sp[k]=-22}sg.attributes.position.needsUpdate=true}
+ snow.position.set(cam.position.x,inH?3:0,inH?cam.position.z-14:-2);snow.material.opacity=inP?.35:.85;
+ dome.position.copy(cam.position);
+ sun.intensity=inG?1.6:2.4;
+ for(const [e,a,b] of panels){const i=a<0?1:io(m(s,a-.12,a+.08)),o=io(m(s,b-.08,b+.12)),q=i*(1-o);e.style.opacity=q;e.style.visibility=q>.02?'visible':'hidden';e.style.transform=still?'none':`translateY(${(1-i)*46-o*46}px)`}
+ if((s>E-.1)!==night){night=s>E-.1;root.classList.toggle('night',night)}
+ root.classList.toggle('cold',s>1.8&&s<=E-.1);
+ const gi=Math.round(s-2.5),q=inG&&wide&&gi>=0&&gi<WN?1-io(m(Math.abs(s-2.5-gi),.24,.36)):0;wire.style.opacity=q;
+ if(q>0){const c=cubes[gi],d=gi%2?-1:1;cam.updateMatrixWorld();(c.ph?v3.set(-d*(Math.min(1.38,W/H*.78)+.34),.45,2.05).add(c.ph.position):v3.set(-d*1.0,.5,1.1).add(c.g.position)).project(cam);const px=(v3.x*.5+.5)*W,py=(-v3.y*.5+.5)*H,r=arts[gi].querySelector('h2').getBoundingClientRect(),st=$('#stage').getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(arts[gi].querySelector('h2'));const tr=rg.getBoundingClientRect(),ex=(gi%2?tr.left-16:tr.right+16)-st.left,ey=r.top+r.height/2-st.top,mx=ex+(px-ex)*.45;if((px-ex)*d>20){wp.setAttribute('d',`M${ex} ${ey}H${mx}L${px} ${py}`);wc.setAttribute('cx',px);wc.setAttribute('cy',py)}else wire.style.opacity=0}
+ ren.render(scene,cam);
+};
+const goal=()=>cl(-$('#track').getBoundingClientRect().top/unit(),0,L);
+const loop=t=>{if(!document.hidden)render(goal(),t);if(!still)requestAnimationFrame(loop)};
+const jump=x=>scrollTo({top:$('#track').offsetTop+x*unit(),behavior:'instant'});
+$$('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();stop();s=still?s:Number(a.dataset.s)-.35;jump(Number(a.dataset.s))});
+const play=$('#play');let on=false,last=0,pos=0;
+const stop=()=>{on=false;play.textContent='Play'};
+document.addEventListener('click',e=>{if(e.target.closest('[data-open]'))stop()});
+const step=t=>{if(!on)return;pos+=Math.min(t-last,50)*unit()*.00034;last=t;scrollTo(0,pos);if(pos>=root.scrollHeight-innerHeight)return stop();requestAnimationFrame(step)};
+play.onclick=()=>{if(on)return stop();on=true;play.textContent='Pause';pos=scrollY>=root.scrollHeight-innerHeight-4?0:scrollY;last=performance.now();requestAnimationFrame(step)};
+addEventListener('wheel',()=>on&&stop(),{passive:true});addEventListener('touchstart',e=>{if(on&&e.target!==play)stop()},{passive:true});addEventListener('keydown',e=>{if(on&&e.target!==play)stop()});
+if(still)play.hidden=true;
+size();
+cubes[0].g.visible=true;pts.visible=true;ren.compile(scene,cam);cubes[0].g.visible=false;
+const ro=new ResizeObserver(()=>{const c=$('#stage');if(c.clientWidth!==W||Math.abs(c.clientHeight-H)>1){size();if(still)render(goal(),0)}});ro.observe($('#stage'));
+document.fonts.load('700 40px "Instrument Sans"').then(()=>{build();if(still)render(goal(),0)}).catch(()=>{});
+if(still){addEventListener('scroll',()=>render(goal(),0),{passive:true});render(goal(),0)}else requestAnimationFrame(loop);
+cubes.forEach((c,i)=>setTimeout(()=>thaw(c),900+i*350));
+}
+}
 </script>
 </body>
 </html>
