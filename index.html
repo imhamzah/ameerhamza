@@ -64,6 +64,7 @@ dialog .about{font-size:20px;line-height:1.4;margin-top:16px}
 dialog ul{padding-left:20px}dialog li{margin-bottom:8px}
 dialog.wide{width:min(1080px,100vw)}
 dialog.wide .about,dialog.wide .pts,dialog.wide .tech{max-width:62ch}
+.note{font-size:15px;color:#535b6e}
 .shots{display:flex;align-items:center;gap:8px;margin-top:26px}.shots h3{margin:0 auto 0 0}
 .shots button{height:44px;padding:0 16px;border:0;border-radius:6px;background:#dfe6f3;color:#171b26;font:620 15px "Instrument Sans",system-ui,sans-serif;cursor:pointer}
 .shots button:disabled{opacity:.45;cursor:default}
@@ -116,7 +117,7 @@ const at={work:2.5,results:E+.7,experience:X+.75,skills:Y+.9,contact:Z+.9};
 document.querySelectorAll('nav a').forEach(a=>a.dataset.s=at[a.hash.slice(1)]);
 const d=$('#more');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const w=work[b.dataset.open];
- d.innerHTML=`<button class="x" type="button">Close</button><p class="cat">${esc(w.category)}</p><h2 id="mt">${esc(w.name)}</h2><p class="about">${esc(w.about)}</p>${w.media.length?`<div class="shots"><h3>Screens</h3><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button></div><div class="media" tabindex="0" role="group" aria-label="Screenshots and videos">${w.media.map(m=>{const z=m.size?` style="aspect-ratio:${+m.size[0]}/${+m.size[1]}"`:'';return m.type==='video'?`<video src="${esc(m.src)}"${z} aria-label="${esc(m.alt)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(m.src)}"${z} alt="${esc(m.alt)}">`}).join('')}</div>`:''}<div class="pts"><h3>${esc(w.pointsTitle||'What I built')}</h3>${li(w.points)}</div>${w.tech.length?`<div class="tech"><h3>Technology</h3><p>${w.tech.map(esc).join(', ')}</p></div>`:''}`;
+ d.innerHTML=`<button class="x" type="button">Close</button><p class="cat">${esc(w.category)}</p><h2 id="mt">${esc(w.name)}</h2><p class="about">${esc(w.about)}</p>${w.media.length?`<div class="shots"><h3>Screens</h3><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button></div><div class="media" tabindex="0" role="group" aria-label="Screenshots and videos">${w.media.map(m=>{const z=m.size?` style="aspect-ratio:${+m.size[0]}/${+m.size[1]}"`:'';return m.type==='video'?`<video src="${esc(m.src)}"${z} aria-label="${esc(m.alt)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(m.src)}"${z} alt="${esc(m.alt)}">`}).join('')}</div>${w.mediaNote?`<p class="note">${esc(w.mediaNote)}</p>`:''}`:''}<div class="pts"><h3>${esc(w.pointsTitle||'What I built')}</h3>${li(w.points)}</div>${w.tech.length?`<div class="tech"><h3>Technology</h3><p>${w.tech.map(esc).join(', ')}</p></div>`:''}`;
  d.classList.toggle('wide',w.media.length>0);d.showModal();d.scrollTop=0;
  const strip=d.querySelector('.media');if(strip){const [bk,nx]=d.querySelectorAll('[data-go]'),upd=()=>{bk.disabled=strip.scrollLeft<4;nx.disabled=strip.scrollLeft>strip.scrollWidth-strip.clientWidth-4};strip.scrollLeft=0;upd();strip.addEventListener('scroll',upd,{passive:true});
  const go=k=>strip.scrollBy({left:k*strip.clientWidth*.72,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});bk.onclick=()=>go(-1);nx.onclick=()=>go(1)}});

@@ -1,5 +1,6 @@
 // All text on the site lives here.
 // screens are the app screens on the 3D phones that break out of the ice (560 x 1212). frame is "light" or "dark".
+// mediaNote is an optional line under the gallery.
 // media is the gallery under "See details". It takes images and videos, for example:
 //   { type: "image", src: "media/receive-1.jpg", size: [647, 1400], alt: "Label scan screen" }
 //   { type: "video", src: "media/coin-hunter.mp4", size: [1080, 1920], alt: "Coin found in AR" }
@@ -108,10 +109,21 @@ const CONTENT = {
       points: [
         "Snapchat CameraKit integration for custom AR filters on gifted media.",
         "Secure peer-to-peer payments with Stripe and Apple Pay.",
-        "Recipient flow to claim and convert gifted amounts to digital balance."
+        "Recipient flow to claim and convert gifted amounts to digital balance.",
+        "Receivers add the gifted amount to Apple Wallet."
       ],
       object: "gift",
-      media: []
+      frame: "dark",
+      screens: ["media/salud/screen-camera.webp", "media/salud/screen-amount.webp", "media/salud/screen-sent.webp", "media/salud/screen-received.webp", "media/salud/screen-wallet.webp", "media/salud/screen-home.webp"],
+      mediaNote: "Screens recreated from the Salud brand and app flow.",
+      media: [
+        {"type": "image", "src": "media/salud/poster-home.webp", "size": [647, 1400], "alt": "Salud home screen: choose a friend to gift"},
+        {"type": "image", "src": "media/salud/poster-camera.webp", "size": [647, 1400], "alt": "Filming a birthday video gift with a party hat filter"},
+        {"type": "image", "src": "media/salud/poster-amount.webp", "size": [647, 1400], "alt": "Adding a $50 amount to the video and paying with Apple Pay"},
+        {"type": "image", "src": "media/salud/poster-sent.webp", "size": [647, 1400], "alt": "Your gift is on its way, sent to a friend"},
+        {"type": "image", "src": "media/salud/poster-received.webp", "size": [647, 1400], "alt": "You have received a gift: a video message with $50, ready to claim"},
+        {"type": "image", "src": "media/salud/poster-wallet.webp", "size": [647, 1400], "alt": "Gift balance card with an Add to Apple Wallet button"}
+      ]
     },
     {
       name: "Shop & Drop (Dubai Mall)",
