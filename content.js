@@ -1,9 +1,11 @@
 // All text on the site lives here.
 // screens are the app screens on the 3D phones that break out of the ice (560 x 1212). frame is "light" or "dark".
+// clips are optional short muted videos that play on the 3D phones (480 x 1040), in the same order as screens: center, left, right.
 // mediaNote is an optional line under the gallery.
+// theme is an optional look for "See details". "mall" is black and white with serif capitals.
 // media is the gallery under "See details". It takes images and videos, for example:
 //   { type: "image", src: "media/receive-1.jpg", size: [647, 1400], alt: "Label scan screen" }
-//   { type: "video", src: "media/coin-hunter.mp4", size: [1080, 1920], alt: "Coin found in AR" }
+//   { type: "video", src: "media/coin-hunter.mp4", poster: "media/coin-hunter.webp", size: [1080, 1920], title: "Coin Hunter", text: "One short line.", alt: "Coin found in AR" }
 // object is the 3D model inside the ice when a project has no screens: parcel, envelope, camera, gift, bag, gem, coin, sofa or phone.
 const CONTENT = {
   intro: "Senior iOS engineer with 7+ years of experience, crafting enterprise-grade mobile experiences with Swift, SwiftUI, computer vision, ARKit and OCR systems",
@@ -136,7 +138,18 @@ const CONTENT = {
         "Fully integrated into the Dubai Mall mobile ecosystem."
       ],
       object: "bag",
-      media: []
+      frame: "dark",
+      theme: "mall",
+      screens: ["media/shopdrop/screen-list.webp?v=83de61ef", "media/shopdrop/screen-done.webp?v=33dc3d39", "media/shopdrop/screen-track.webp?v=e4f1524b", "media/shopdrop/screen-runner.webp?v=28caadd8", "media/shopdrop/screen-request.webp?v=b4dd1815", "media/shopdrop/screen-rate.webp?v=73754b26"],
+      mediaNote: "Real app screens, taken from screen recordings of the app.",
+      media: [
+        {"type": "image", "src": "media/shopdrop/poster-request.webp?v=e33dd7e4", "size": [647, 1400], "alt": "Make a request: pick a storage desk, choose the number of bags and add receipts"},
+        {"type": "image", "src": "media/shopdrop/poster-list.webp?v=deb9c109", "size": [647, 1400], "alt": "All shopping bags with their status: out for delivery or in storage"},
+        {"type": "image", "src": "media/shopdrop/poster-track.webp?v=31cf30f9", "size": [647, 1400], "alt": "Bags out for delivery, with the runner, desk, confirmation code and drop-off shop"},
+        {"type": "image", "src": "media/shopdrop/poster-runner.webp?v=3efd1bac", "size": [647, 1400], "alt": "Runner app: customer, pickup desk and delivery location, with a Mark as delivered button"},
+        {"type": "image", "src": "media/shopdrop/poster-done.webp?v=886dbd83", "size": [647, 1400], "alt": "Your shopping bags have been delivered, tap to confirm"},
+        {"type": "image", "src": "media/shopdrop/poster-rate.webp?v=7f877195", "size": [647, 1400], "alt": "Rating the Shop and Drop experience with five stars"}
+      ]
     },
     {
       name: "Tyslin Messenger & Crypto Wallet",
@@ -193,7 +206,15 @@ const CONTENT = {
         "Retail Scanner: Image recognition + AR overlay for product details."
       ],
       object: "sofa",
-      media: []
+      frame: "dark",
+      screens: ["media/ar/loop-place.webp?v=d4d46aef", "media/ar/loop-homedepot.webp?v=dad9c567", "media/ar/loop-box.webp?v=c74ee3ec"],
+      clips: ["media/ar/loop-place.mp4?v=ce50213d", "media/ar/loop-homedepot.mp4?v=9a2cfa53", "media/ar/loop-box.mp4?v=b885700f"],
+      media: [
+        {"type": "video", "src": "media/ar/chair.mp4?v=61ac202d", "poster": "media/ar/chair.webp?v=32a3f562", "size": [640, 1386], "title": "Furniture AR", "text": "Place a chair, turn it, change its color.", "alt": "A virtual office chair placed on a real office floor in AR, turned around and shown in red, gray and blue"},
+        {"type": "video", "src": "media/ar/homedepot.mp4?v=ddfc5032", "poster": "media/ar/homedepot.webp?v=f1681872", "size": [640, 1386], "title": "Home Depot", "text": "Measure a window, then see curtains on it.", "alt": "The Home Depot AR app measures a window, shows its area in square inches and hangs a blue curtain on it"},
+        {"type": "video", "src": "media/ar/box.mp4?v=39b3b882", "poster": "media/ar/box.webp?v=433125c6", "size": [640, 1386], "title": "Box Measurement", "text": "Scan a box as a point cloud, then see its size and 3D outline.", "alt": "Red AR points cover a box while the phone moves around it, then its height, length and width appear with an orange 3D outline"},
+        {"type": "video", "src": "media/ar/scanner.mp4?v=2c785372", "poster": "media/ar/scanner.webp?v=c96f61e8", "size": [1280, 960], "title": "Retail Scanner", "text": "Point at a shoe to see its price, colors and sizes.", "alt": "An iPad recognizes a shoe on a wall screen and opens AR panels with its price, details, colors and sizes"}
+      ]
     }
   ],
   stats: [
