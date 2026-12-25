@@ -2,6 +2,7 @@
 // screens are the app screens on the 3D phones that break out of the ice (560 x 1212). frame is "light" or "dark".
 // clips are optional short muted videos that play on the 3D phones (480 x 1040), in the same order as screens: center, left, right.
 // mediaNote is an optional line under the gallery.
+// icon is an optional app icon (square). accent is an optional color for the category line in "See details".
 // theme is an optional look for "See details". "mall" is black and white with serif capitals.
 // media is the gallery under "See details". It takes images and videos, for example:
 //   { type: "image", src: "media/receive-1.jpg", size: [647, 1400], alt: "Label scan screen" }
@@ -11,6 +12,55 @@ const CONTENT = {
   intro: "Senior iOS engineer with 7+ years of experience, crafting enterprise-grade mobile experiences with Swift, SwiftUI, computer vision, ARKit and OCR systems",
   status: "Available for opportunities",
   work: [
+    {
+      name: "My Telenor",
+      category: "Telecom",
+      icon: "media/telenor/icon.webp?v=4ccd714c",
+      accent: "#0b66b5",
+      about: "Telenor Pakistan's customer app, and the work to merge Ufone and Telenor into one app.",
+      tech: ["Swift","SwiftUI"],
+      points: [
+        "Worked on the main features that merge Ufone and Telenor, two of Pakistan's main mobile operators, into a single app.",
+        "Moved older Telenor and Ufone modules to SwiftUI.",
+        "Guided the team through the work."
+      ],
+      object: "phone",
+      frame: "dark",
+      screens: ["media/telenor/screen-home.webp?v=c7d41a30", "media/telenor/screen-easyload.webp?v=d4a65391", "media/telenor/screen-offer.webp?v=6588c188", "media/telenor/screen-account.webp?v=2cb27747", "media/telenor/screen-share.webp?v=65e8b1af"],
+      mediaNote: "Original App Store images of My Telenor. The 3D phones show the same screens, completed where the store images were cropped.",
+      media: [
+        {"type": "image", "src": "media/telenor/store-1.webp?v=1621f96f", "size": [645, 1400], "alt": "My Telenor home: balance, remaining data and minutes, quick actions and rewards"},
+        {"type": "image", "src": "media/telenor/store-2.webp?v=f83abc02", "size": [645, 1400], "alt": "Super 5 package sharing with family members"},
+        {"type": "image", "src": "media/telenor/store-3.webp?v=e86327dd", "size": [645, 1400], "alt": "Make your own package: pick days, data and minutes, then see the price"},
+        {"type": "image", "src": "media/telenor/store-4.webp?v=6c002f57", "size": [645, 1400], "alt": "Easyload: recharge a number from inside the app"},
+        {"type": "image", "src": "media/telenor/store-5.webp?v=12e5b208", "size": [645, 1400], "alt": "Balance Saver: stops extra charges when a package ends"},
+        {"type": "image", "src": "media/telenor/store-6.webp?v=37b058de", "size": [645, 1400], "alt": "Account settings: number, plan, email and auto renewal"}
+      ]
+    },
+    {
+      name: "UAE Ministry of Justice (MOJ)",
+      category: "Government",
+      icon: "media/moj/icon.webp?v=e6d20935",
+      accent: "#7d5f1c",
+      about: "The ministry's app, with filing, notary and other justice services in one place.",
+      tech: [],
+      points: [
+        "Worked on the bankruptcy module.",
+        "Worked on the marriage module."
+      ],
+      object: "phone",
+      frame: "dark",
+      screens: ["media/moj/screen-login.webp?v=83288d3f", "media/moj/screen-home.webp?v=eda94579", "media/moj/screen-services.webp?v=d429f9ad", "media/moj/screen-locations.webp?v=3fc79ebb", "media/moj/screen-welcome.webp?v=df568cf2"],
+      mediaNote: "Original App Store images. The bankruptcy and marriage modules are not shown in them.",
+      media: [
+        {"type": "image", "src": "media/moj/store-1.webp?v=623595a8", "size": [645, 1400], "alt": "Welcome to the Ministry of Justice app"},
+        {"type": "image", "src": "media/moj/store-2.webp?v=05f6ac99", "size": [645, 1400], "alt": "Sign in with UAE PASS"},
+        {"type": "image", "src": "media/moj/store-3.webp?v=7e3ec81b", "size": [645, 1400], "alt": "Home with e-Filing, e-Notary and other services"},
+        {"type": "image", "src": "media/moj/store-4.webp?v=2acd9e2a", "size": [645, 1400], "alt": "Digital services with search, personal status and case registration"},
+        {"type": "image", "src": "media/moj/store-5.webp?v=a09012e3", "size": [645, 1400], "alt": "Polls inside the app"},
+        {"type": "image", "src": "media/moj/store-6.webp?v=2a802c94", "size": [645, 1400], "alt": "Ministry of Justice locations on a map"}
+      ]
+    },
     {
       name: "PackageX Receive",
       category: "Enterprise Logistics",
@@ -229,7 +279,10 @@ const CONTENT = {
       company: "Systems Limited",
       role: "Senior iOS Engineer",
       points: [
-        "Joined as Senior iOS Engineer, contributing to enterprise-grade mobile solutions."
+        "Joined as Senior iOS Engineer, contributing to enterprise-grade mobile solutions.",
+        "My Telenor: worked on the main features that merge Ufone and Telenor, two of Pakistan's main mobile operators, into a single app.",
+        "Moved older Telenor and Ufone modules to SwiftUI, and guided the team.",
+        "UAE Ministry of Justice: worked on the bankruptcy and marriage modules of the MOJ app."
       ]
     },
     {
@@ -268,11 +321,14 @@ const CONTENT = {
     }
   ],
   skills: [
-    { group: "Core iOS", items: ["Swift","UIKit","SwiftUI","Xcode","iOS","AVFoundation","Memory Management","Multithreading"] },
-    { group: "AR & Computer Vision", items: ["ARKit","SceneKit","RealityKit","Vision","CoreML","OCR","Image Processing","MLKit"] },
-    { group: "Architecture & Patterns", items: ["MVVM","Clean Architecture","Coordinator","Factory","REST APIs","URLSession","JSON","Alamofire"] },
-    { group: "Cloud & Auth", items: ["AWS Amplify","Firebase","SSO","OAuth","Stripe","Apple Wallet","CameraKit"] },
-    { group: "Tools & Cross-Platform", items: ["Git","App Store Submission","React Native","JavaScript","VSCode","UI/UX"] }
+    { group: "Core iOS", items: ["Swift", "SwiftUI", "UIKit", "iOS", "Xcode", "AVFoundation", "Swift Charts", "User Notifications"] },
+    { group: "Concurrency & Performance", items: ["async/await", "Actors", "Multithreading", "Memory Management", "Performance Tuning"] },
+    { group: "AR & Computer Vision", items: ["ARKit", "RealityKit", "SceneKit", "Vision", "CoreML", "MLKit", "OCR", "Object Detection", "Point Clouds", "Image Processing", "Natural Language"] },
+    { group: "React Native & JavaScript", items: ["React Native", "JavaScript", "React", "Cross-Platform Apps"] },
+    { group: "Architecture & Patterns", items: ["MVVM", "Clean Architecture", "Coordinator", "Factory", "SDK Design", "White-Label Frameworks"] },
+    { group: "Data & Networking", items: ["SwiftData", "REST APIs", "URLSession", "JSON", "Codable", "Alamofire"] },
+    { group: "Cloud, Auth & Payments", items: ["Firebase", "AWS Amplify", "AWS Cognito", "SSO", "OAuth", "Magic Link", "Stripe", "Apple Pay", "Apple Wallet", "CameraKit"] },
+    { group: "Testing & Delivery", items: ["XCTest", "Unit Testing", "Git", "Swift Package Manager", "CocoaPods", "App Store Submission", "Team Guidance", "UI/UX", "VSCode"] }
   ],
   contact: {
     email: "rjayhamza@gmail.com",
